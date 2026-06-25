@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #1B1716;
+  --color-primary-red: #810100;
+  --color-secondary-red: #630102;
+  --color-cream: #FDEBDE;
+  --background: var(--color-bg);
+  --foreground: #ffffff;
+}
+
+@theme {
+  --color-brand-bg: var(--color-bg);
+  --color-brand-primary: var(--color-primary-red);
+  --color-brand-secondary: var(--color-secondary-red);
+  --color-brand-cream: var(--color-cream);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-orbitron), sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Background Gradients */
+.bg-luxury-base {
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+.bg-luxury-base::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at top left, rgba(129,1,0,0.28), transparent 40%),
+    radial-gradient(circle at top right, rgba(99,1,2,0.22), transparent 45%),
+    radial-gradient(circle at bottom center, rgba(253,235,222,0.05), transparent 60%);
+  z-index: -1;
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 15px rgba(129, 1, 0, 0.6);
+  }
+  .box-glow {
+    box-shadow: 0 25px 60px rgba(129, 1, 0, 0.45);
+  }
+  .glass-nav {
+    background: rgba(27, 23, 22, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(253, 235, 222, 0.05);
+  }
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary-red), var(--color-secondary-red));
+  }
+  .text-gradient-hero {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDEBDE 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-padding {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 96px;
+      padding-bottom: 96px;
+    }
+  }
+  .container-base {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
