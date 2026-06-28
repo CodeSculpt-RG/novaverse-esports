@@ -12,9 +12,9 @@ export function Button({ variant = "primary", size = "md", className = "", href,
   const baseStyles = "inline-flex items-center justify-center font-heading font-bold uppercase tracking-wider transition-all duration-300 rounded-full";
   
   const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
-    primary: "bg-gradient-primary text-brand-cream hover:-translate-y-1 hover:box-glow shadow-lg",
-    secondary: "bg-white/5 border border-brand-cream/20 backdrop-blur-md text-brand-cream hover:bg-white/10 hover:-translate-y-1 transition-all shadow-md",
-    ghost: "text-brand-cream hover:text-white transition-colors"
+    primary: "bg-gradient-primary text-black hover:-translate-y-1 hover:box-glow shadow-lg",
+    secondary: "bg-white/5 border border-white/35 backdrop-blur-md text-white hover:border-brand-primary hover:text-brand-primary hover:-translate-y-1 transition-all shadow-md",
+    ghost: "text-brand-primary hover:text-white transition-colors"
   };
 
   const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {

@@ -1,77 +1,51 @@
-"use client";
-
-import React from "react";
-import { Navbar } from "@/components/Navbar";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { SOCIAL_LINKS } from "@/lib/constants";
-import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { getBlogs } from "@/lib/data/content";
 
-export default function BlogsPage() {
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+export const metadata: Metadata = {
+  title: "Blogs | NovaVerse Esports",
+  description: "NovaVerse Esports news, tournament updates, player stories, and community coverage.",
+};
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
+export default async function BlogsPage() {
+  const blogs = await getBlogs({ publishedOnly: true });
 
   return (
-    <main className="flex-grow bg-[#1B1716] text-white selection:bg-[#810100] selection:text-white">
+    <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
       <Navbar />
-
-      <section className="relative pt-[160px] pb-[80px] border-b border-[rgba(253,235,222,0.04)] bg-black/40">
-        <div className="container-base max-w-[900px] mx-auto text-center">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider mb-6 text-white">
-            Editorial & News
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-lg md:text-xl text-[rgba(255,255,255,0.72)] font-light leading-relaxed">
-            Insights, updates, and stories from the forefront of Indian esports.
-          </motion.p>
+      <section className="relative border-b border-[rgba(157,255,63,0.10)] bg-black/40 pt-[160px] pb-[80px]">
+        <div className="container-base mx-auto max-w-[900px] text-center">
+          <h1 className="mb-6 font-heading text-4xl font-black uppercase tracking-wider text-white md:text-6xl">Editorial & News</h1>
+          <p className="text-lg font-light leading-relaxed text-white/72 md:text-xl">Insights, updates, and stories from the forefront of Indian esports.</p>
         </div>
       </section>
-
       <section className="section-padding">
         <div className="container-base">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-[720px] mx-auto text-center mb-[56px]">
-            <span className="text-[#810100] font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs mb-[16px] block">The NovaVerse Blog</span>
-            <h2 className="text-3xl md:text-5xl font-heading font-black uppercase text-white mb-[24px]">Coming Soon</h2>
-            <p className="text-base md:text-lg text-[rgba(255,255,255,0.72)] font-light leading-relaxed max-w-[600px] mx-auto">
-              Our editorial team is preparing high-quality coverage of the esports ecosystem. In the meantime, catch our latest visual stories and match highlights on YouTube.
-            </p>
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-[120px]">
-            <a href={SOCIAL_LINKS.YOUTUBE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center h-[48px] px-8 rounded-full bg-[rgba(255,255,255,0.05)] border border-[#810100]/30 text-[#FDEBDE] font-heading font-bold uppercase text-[13px] tracking-wider hover:bg-[#810100] transition-colors shadow-lg">
-              <Play size={16} className="mr-3" /> Watch Updates on YouTube
-            </a>
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px] max-w-[1000px] mx-auto opacity-50 grayscale pointer-events-none">
-            {[
-              "Tournament Updates",
-              "Industry News",
-              "Player Stories",
-              "Partnership Announcements",
-              "Community Highlights"
-            ].map((cat, idx) => (
-              <motion.div key={idx} variants={fadeUp} className={`bg-[rgba(255,255,255,0.02)] border border-[rgba(253,235,222,0.06)] p-[32px] rounded-2xl flex flex-col min-h-[280px] ${idx === 0 ? "md:col-span-2 lg:col-span-2" : ""}`}>
-                <div className="flex-grow flex flex-col justify-end">
-                  <span className="text-[#810100] text-[10px] font-bold uppercase tracking-[0.2em] mb-[16px]">{cat}</span>
-                  <h3 className="text-2xl font-heading font-black text-white uppercase leading-tight mb-[16px]">Placeholder Article Title For Layout</h3>
-                  <p className="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed line-clamp-2">This is a placeholder excerpt for the upcoming editorial content. The actual articles will be published soon.</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+          {blogs.length === 0 ? (
+            <div className="mx-auto max-w-[760px] text-center">
+              <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#9DFF3F] md:text-xs">The NovaVerse Blog</p>
+              <h2 className="font-heading text-3xl font-black uppercase text-white md:text-5xl">Coming Soon</h2>
+              <p className="mx-auto mt-6 max-w-[600px] text-base leading-relaxed text-white/72">Our editorial team is preparing high-quality coverage. In the meantime, catch visual stories and match highlights on YouTube.</p>
+              <a href={SOCIAL_LINKS.YOUTUBE} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex h-12 items-center rounded-full border border-[rgba(157,255,63,0.28)] px-8 text-[12px] font-black uppercase tracking-[0.12em] text-white transition-colors hover:text-[#9DFF3F]">
+                Watch Updates on YouTube
+              </a>
+            </div>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {blogs.map((blog) => (
+                <Link key={blog.id} href={`/blogs/${blog.slug}`} className="group rounded-lg border border-[rgba(157,255,63,0.18)] bg-white/[0.035] p-6 transition-all hover:-translate-y-1 hover:border-[#9DFF3F]/45">
+                  <p className="mb-5 text-[10px] font-black uppercase tracking-[0.22em] text-[#9DFF3F]">{blog.category ?? "NovaVerse"}</p>
+                  <h2 className="font-heading text-2xl font-black uppercase leading-tight text-white group-hover:text-[#9DFF3F]">{blog.title}</h2>
+                  <p className="mt-5 line-clamp-3 text-sm leading-relaxed text-white/62">{blog.excerpt}</p>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
-
       <Footer />
     </main>
   );

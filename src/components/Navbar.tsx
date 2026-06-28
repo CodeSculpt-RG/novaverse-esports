@@ -24,7 +24,7 @@ export function Navbar() {
   return (
     <nav
       className={`fixed w-full z-50 transition-all duration-500 h-[76px] ${
-        scrolled ? "bg-[rgba(27,23,22,0.85)] backdrop-blur-[24px] border-b border-[rgba(253,235,222,0.08)]" : "bg-transparent border-b border-transparent"
+        scrolled ? "glass-nav" : "bg-[rgba(5,8,6,0.20)] border-b border-transparent"
       }`}
     >
       <div className="container-base h-full">
@@ -41,12 +41,12 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   className={`text-[13px] font-bold tracking-[0.08em] uppercase transition-colors relative group py-2 ${
-                    isActive ? "text-[#FDEBDE]" : "text-[rgba(255,255,255,0.72)] hover:text-[#FDEBDE]"
+                    isActive ? "text-[#9DFF3F]" : "text-[rgba(255,255,255,0.72)] hover:text-white"
                   }`}
                 >
                   {link.name}
                   <span 
-                    className={`absolute bottom-0 left-0 h-[2px] bg-[#810100] transition-all duration-300 ${
+                    className={`absolute bottom-0 left-0 h-[2px] bg-[#9DFF3F] shadow-[0_0_12px_rgba(157,255,63,0.7)] transition-all duration-300 ${
                       isActive ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                   ></span>
@@ -61,7 +61,7 @@ export function Navbar() {
               href={SOCIAL_LINKS.DISCORD}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center h-[42px] px-[24px] rounded-full bg-gradient-to-br from-[#810100] to-[#630102] text-[#FDEBDE] font-bold uppercase text-[13px] tracking-wider hover:-translate-y-[2px] hover:shadow-[0_15px_30px_rgba(129,1,0,0.4)] transition-all duration-300 whitespace-nowrap"
+              className="flex items-center justify-center h-[42px] px-[24px] rounded-full bg-[#9DFF3F] text-black font-bold uppercase text-[13px] tracking-wider hover:-translate-y-[2px] hover:shadow-[0_15px_34px_rgba(157,255,63,0.34)] transition-all duration-300 whitespace-nowrap"
             >
               Join Discord
             </a>
@@ -88,9 +88,9 @@ export function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "tween", duration: 0.4 }}
-            className="lg:hidden fixed inset-0 bg-[#1B1716] flex flex-col z-[100] h-[100dvh]"
+            className="lg:hidden fixed inset-0 bg-[#050806] cyber-grid flex flex-col z-[100] h-[100dvh]"
           >
-            <div className="flex justify-between items-center h-[76px] px-[24px] border-b border-[rgba(253,235,222,0.08)]">
+            <div className="flex justify-between items-center h-[76px] px-[24px] border-b border-[rgba(157,255,63,0.14)]">
               <Logo onClick={() => setIsOpen(false)} />
               <button
                 className="text-white p-2 focus:outline-none"
@@ -110,7 +110,7 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setIsOpen(false)}
                     className={`text-[clamp(1.5rem,6vw,2rem)] font-heading font-bold uppercase tracking-[0.1em] transition-colors ${
-                      isActive ? "text-[#810100]" : "text-[rgba(255,255,255,0.72)] hover:text-[#FDEBDE]"
+                      isActive ? "text-[#9DFF3F]" : "text-[rgba(255,255,255,0.72)] hover:text-white"
                     }`}
                   >
                     {link.name}
@@ -122,7 +122,7 @@ export function Navbar() {
                   href={SOCIAL_LINKS.DISCORD}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center h-[48px] px-[24px] rounded-full bg-gradient-to-br from-[#810100] to-[#630102] text-[#FDEBDE] font-heading font-bold uppercase text-[14px] tracking-wider shadow-lg"
+                  className="flex items-center justify-center h-[48px] px-[24px] rounded-full bg-[#9DFF3F] text-black font-heading font-bold uppercase text-[14px] tracking-wider shadow-[0_16px_38px_rgba(157,255,63,0.25)]"
                 >
                   Join Discord
                 </a>

@@ -1,104 +1,81 @@
-"use client";
-
-import React from "react";
-import { Navbar } from "@/components/Navbar";
+import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { EVENTS } from "@/lib/constants";
-import { motion } from "framer-motion";
+import { Navbar } from "@/components/Navbar";
+import { getEvents } from "@/lib/data/content";
 
-export default function EventsPage() {
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+export const metadata: Metadata = {
+  title: "Events | NovaVerse Esports Tournaments",
+  description: "Explore NovaVerse Esports tournaments, competitive events, prize pools, and match experiences.",
+};
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
+export default async function EventsPage() {
+  const events = await getEvents({ publishedOnly: true });
+  const upcoming = events.filter((event) => event.status === "upcoming" || event.status === "live");
+  const past = events.filter((event) => event.status === "completed" || event.status === "cancelled");
 
   return (
-    <main className="flex-grow bg-[#1B1716] text-white selection:bg-[#810100] selection:text-white">
+    <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
       <Navbar />
-
-      <section className="relative pt-[160px] pb-[80px] border-b border-[rgba(253,235,222,0.04)] bg-black/40">
-        <div className="container-base max-w-[900px] mx-auto text-center">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider mb-6 text-white">
-            Events
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-lg md:text-xl text-[rgba(255,255,255,0.72)] font-light leading-relaxed">
-            Discover upcoming tournaments and explore our past competitive experiences.
-          </motion.p>
+      <section className="relative border-b border-[rgba(157,255,63,0.10)] bg-black/40 pt-[160px] pb-[80px]">
+        <div className="container-base mx-auto max-w-[900px] text-center">
+          <h1 className="mb-6 font-heading text-4xl font-black uppercase tracking-wider text-white md:text-6xl">Events</h1>
+          <p className="text-lg font-light leading-relaxed text-white/72 md:text-xl">Discover upcoming tournaments and explore our past competitive experiences.</p>
         </div>
       </section>
 
       <section className="section-padding">
         <div className="container-base">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-[720px] mx-auto text-center mb-[56px]">
-            <span className="text-[#810100] font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs mb-[16px] block">Upcoming Events</span>
-            <h2 className="text-3xl md:text-5xl font-heading font-black uppercase text-white mb-[24px]">Coming Soon</h2>
-          </motion.div>
+          <div className="mx-auto mb-16 max-w-[720px] text-center">
+            <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#9DFF3F] md:text-xs">Upcoming Events</p>
+            <h2 className="font-heading text-3xl font-black uppercase text-white md:text-5xl">{upcoming.length ? "Registrations Open" : "Coming Soon"}</h2>
+          </div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mb-[120px] max-w-[1000px] mx-auto">
-            <div className="w-full bg-[#810100]/5 border border-[#810100]/20 rounded-2xl flex flex-col justify-center items-center text-center py-[80px] px-6 relative overflow-hidden">
-              <h3 className="text-2xl md:text-4xl font-heading font-black uppercase tracking-widest text-[#FDEBDE] mb-[16px]">Registrations Closed</h3>
-              <p className="text-[rgba(255,255,255,0.72)] max-w-[500px] mx-auto text-sm leading-relaxed">
-                Major tournaments, leagues, and competitive experiences are currently being prepared. Stay tuned for upcoming registrations, prize pools, and announcements.
-              </p>
+          {upcoming.length === 0 && (
+            <div className="mx-auto mb-20 max-w-[1000px] rounded-lg border border-[rgba(157,255,63,0.20)] bg-[rgba(157,255,63,0.06)] px-6 py-16 text-center">
+              <h3 className="mb-4 font-heading text-2xl font-black uppercase tracking-widest text-white md:text-4xl">Registrations Closed</h3>
+              <p className="mx-auto max-w-[520px] text-sm leading-relaxed text-white/72">Major tournaments, leagues, and competitive experiences are currently being prepared.</p>
             </div>
-          </motion.div>
+          )}
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mb-[40px] border-b border-[rgba(255,255,255,0.1)] pb-[24px]">
-            <h3 className="text-2xl md:text-4xl font-heading font-black uppercase text-white">Past Events</h3>
-          </motion.div>
+          <EventGrid events={upcoming} />
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
-            {EVENTS.map((event, idx) => (
-              <motion.div key={idx} variants={fadeUp} className={`bg-[rgba(255,255,255,0.02)] border border-[rgba(253,235,222,0.06)] p-[28px] md:p-[40px] rounded-2xl flex flex-col min-h-[320px] ${event.status === 'Cancelled' ? 'opacity-50 grayscale' : ''}`}>
-                <div className="flex justify-between items-start mb-[24px]">
-                  <span className="text-[#FDEBDE] text-[10px] font-bold uppercase tracking-[0.2em] border border-[#FDEBDE]/20 px-3 py-1.5 rounded-full">{event.game}</span>
-                  <span className={`w-2 h-2 rounded-full mt-1.5 ${event.status === 'Cancelled' ? 'bg-red-500' : 'bg-green-500'}`}></span>
-                </div>
-                <h4 className="text-xl md:text-2xl font-heading font-black text-white uppercase mb-[32px]">{event.title}</h4>
-                
-                <div className="space-y-4 mb-[24px] flex-grow">
-                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
-                    <span className="text-[rgba(255,255,255,0.5)] uppercase tracking-widest text-[10px]">Status</span>
-                    <span className={`font-bold text-[10px] uppercase tracking-wider ${event.status === 'Cancelled' ? 'text-red-400' : 'text-green-400'}`}>{event.status}</span>
-                  </div>
-                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
-                    <span className="text-[rgba(255,255,255,0.5)] uppercase tracking-widest text-[10px]">Prize Pool</span>
-                    <span className="font-bold text-[#810100]">{event.prizePool}</span>
-                  </div>
-                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
-                    <span className="text-[rgba(255,255,255,0.5)] uppercase tracking-widest text-[10px]">Slots</span>
-                    <span className="text-white">{event.slots}</span>
-                  </div>
-                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
-                    <span className="text-[rgba(255,255,255,0.5)] uppercase tracking-widest text-[10px]">Date</span>
-                    <span className="text-white">{event.date}</span>
-                  </div>
-                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
-                    <span className="text-[rgba(255,255,255,0.5)] uppercase tracking-widest text-[10px]">Type</span>
-                    <span className="text-white">{event.type}</span>
-                  </div>
-                </div>
-
-                {event.note && (
-                  <div className="mt-auto bg-[#810100]/10 p-4 rounded-lg border border-[#810100]/20">
-                    <p className="text-[#FDEBDE]/70 text-[11px] leading-relaxed italic">{event.note}</p>
-                  </div>
-                )}
-              </motion.div>
-            ))}
-          </motion.div>
+          <h3 className="mx-auto mb-8 max-w-[1000px] border-b border-white/10 pb-5 font-heading text-2xl font-black uppercase text-white md:text-4xl">Past Events</h3>
+          <EventGrid events={past} />
         </div>
       </section>
-
       <Footer />
     </main>
+  );
+}
+
+function EventGrid({ events }: { events: Array<Awaited<ReturnType<typeof getEvents>>[number]> }) {
+  return (
+    <div className="mx-auto mb-16 grid max-w-[1000px] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {events.map((event) => (
+        <article key={event.id} className={`flex min-h-[300px] flex-col rounded-lg border border-[rgba(157,255,63,0.18)] bg-white/[0.035] p-6 ${event.status === "cancelled" ? "opacity-60 grayscale" : ""}`}>
+          <div className="mb-5 flex items-start justify-between gap-4">
+            <span className="rounded-full border border-[rgba(157,255,63,0.28)] px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#9DFF3F]">{event.game}</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.14em] text-white/55">{event.status}</span>
+          </div>
+          <h4 className="mb-7 font-heading text-xl font-black uppercase text-white md:text-2xl">{event.title}</h4>
+          <div className="mt-auto space-y-3 text-sm">
+            <Row label="Prize Pool" value={event.prizePool ?? "TBA"} />
+            <Row label="Slots" value={event.totalSlots ?? "TBA"} />
+            <Row label="Date" value={event.eventDate ? event.eventDate.toLocaleDateString("en-IN", { month: "long", year: "numeric" }) : "TBA"} />
+            <Row label="Type" value={event.eventType ?? "Online"} />
+          </div>
+          {event.note && <p className="mt-5 rounded-md border border-[rgba(157,255,63,0.16)] bg-[rgba(157,255,63,0.06)] p-3 text-xs italic text-white/62">{event.note}</p>}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
+      <span className="text-[10px] font-bold uppercase tracking-widest text-white/45">{label}</span>
+      <span className="text-right font-bold text-white/85">{value}</span>
+    </div>
   );
 }

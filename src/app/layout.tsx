@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import { Inter, Orbitron } from "next/font/google";
 import "./globals.css";
 
@@ -36,7 +37,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans bg-brand-navy text-foreground" suppressHydrationWarning>
-        {children}
+        <ClerkProvider signInUrl="/admin/login">
+          {children}
+        </ClerkProvider>
       </body>
     </html>
   );

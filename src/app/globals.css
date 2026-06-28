@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #1B1716;
-  --color-primary-red: #810100;
-  --color-secondary-red: #630102;
-  --color-cream: #FDEBDE;
+  --color-bg: #050806;
+  --color-secondary-dark: #0B0F0D;
+  --color-deep-surface: #101714;
+  --color-neon-green: #9DFF3F;
+  --color-electric-green: #B6FF5C;
+  --color-muted-green: #6ECF2E;
+  --color-muted-text: rgba(255,255,255,0.72);
+  --color-border-green: rgba(157,255,63,0.20);
   --background: var(--color-bg);
   --foreground: #ffffff;
 }
 
 @theme {
   --color-brand-bg: var(--color-bg);
-  --color-brand-primary: var(--color-primary-red);
-  --color-brand-secondary: var(--color-secondary-red);
-  --color-brand-cream: var(--color-cream);
+  --color-brand-navy: var(--color-bg);
+  --color-brand-primary: var(--color-neon-green);
+  --color-brand-secondary: var(--color-electric-green);
+  --color-brand-cream: #ffffff;
+  --color-brand-surface: var(--color-deep-surface);
+  --color-brand-muted: var(--color-muted-green);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), sans-serif;
@@ -28,7 +35,6 @@ body {
   scroll-behavior: smooth;
 }
 
-/* Background Gradients */
 .bg-luxury-base {
   position: relative;
   background-color: var(--color-bg);
@@ -40,33 +46,57 @@ body {
   inset: 0;
   pointer-events: none;
   background: 
-    radial-gradient(circle at top left, rgba(129,1,0,0.28), transparent 40%),
-    radial-gradient(circle at top right, rgba(99,1,2,0.22), transparent 45%),
-    radial-gradient(circle at bottom center, rgba(253,235,222,0.05), transparent 60%);
+    radial-gradient(circle at top left, rgba(157,255,63,0.14), transparent 38%),
+    radial-gradient(circle at top right, rgba(110,207,46,0.10), transparent 42%),
+    linear-gradient(rgba(157,255,63,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157,255,63,0.035) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
   z-index: -1;
 }
 
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 15px rgba(129, 1, 0, 0.6);
+    text-shadow: 0 0 18px rgba(157, 255, 63, 0.35);
   }
   .box-glow {
-    box-shadow: 0 25px 60px rgba(129, 1, 0, 0.45);
+    box-shadow: 0 22px 58px rgba(157, 255, 63, 0.24);
   }
   .glass-nav {
-    background: rgba(27, 23, 22, 0.85);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(253, 235, 222, 0.05);
+    background: rgba(5, 8, 6, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(157, 255, 63, 0.14);
   }
   .bg-gradient-primary {
-    background: linear-gradient(135deg, var(--color-primary-red), var(--color-secondary-red));
+    background: linear-gradient(135deg, var(--color-neon-green), var(--color-electric-green));
   }
   .text-gradient-hero {
-    background: linear-gradient(180deg, #FFFFFF 0%, #FDEBDE 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #DFFFC5 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+  .glass-card,
+  .glass-panel {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(157,255,63,0.20);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.34);
+    backdrop-filter: blur(18px);
+  }
+  .cyber-grid {
+    background-image:
+      linear-gradient(rgba(157,255,63,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(157,255,63,0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .scanline {
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.04),
+      rgba(255,255,255,0.04) 1px,
+      transparent 1px,
+      transparent 5px
+    );
   }
   .section-padding {
     padding-top: 64px;

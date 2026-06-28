@@ -21,10 +21,10 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="flex-grow bg-[#1B1716] text-white selection:bg-[#810100] selection:text-white">
+    <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-white">
       <Navbar />
 
-      <section className="relative pt-[160px] pb-[80px] border-b border-[rgba(253,235,222,0.04)] bg-black/40">
+      <section className="relative pt-[160px] pb-[80px] border-b border-[rgba(157,255,63,0.10)] bg-black/40">
         <div className="container-base max-w-[900px] mx-auto text-center">
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider mb-6 text-white">
             About NovaVerse
@@ -38,7 +38,7 @@ export default function AboutPage() {
       <section className="section-padding">
         <div className="container-base">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-[720px] mx-auto text-center mb-[72px]">
-            <span className="text-[#810100] font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs mb-[16px] block">Who We Are</span>
+            <span className="text-[#9DFF3F] font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs mb-[16px] block">Who We Are</span>
             <h2 className="text-3xl md:text-5xl font-heading font-black uppercase mb-[24px] text-white">Premier Ecosystem</h2>
             <p className="text-base md:text-lg text-[rgba(255,255,255,0.72)] font-light leading-relaxed">
               Empowering players, teams, and creators to compete, grow, and thrive at every level.
@@ -49,25 +49,25 @@ export default function AboutPage() {
             {[
               { value: "3+", label: "Tournaments" },
               { value: "5,000+", label: "Players" },
-              { value: "₹3L+", label: "Prize Pool" },
+              { value: "Rs. 3L+", label: "Prize Pool" },
               { value: "6+ Mos", label: "Excellence" }
             ].map((stat, i) => (
               <motion.div key={i} variants={fadeUp} className="text-center">
                 <h3 className="text-3xl md:text-5xl font-heading font-black text-white mb-[8px]">{stat.value}</h3>
-                <p className="text-[#FDEBDE]/60 font-bold uppercase tracking-[0.1em] text-[10px] md:text-xs">{stat.label}</p>
+                <p className="text-[#FFFFFF]/60 font-bold uppercase tracking-[0.1em] text-[10px] md:text-xs">{stat.label}</p>
               </motion.div>
             ))}
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[40px] md:gap-[80px] max-w-[1000px] mx-auto mb-[120px]">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#810100] pt-[32px]">
-              <h3 className="text-[#810100] font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Mission</h3>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#9DFF3F] pt-[32px]">
+              <h3 className="text-[#9DFF3F] font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Mission</h3>
               <p className="text-white/90 text-xl md:text-2xl font-heading uppercase leading-tight font-light">
                 To build the most comprehensive and inclusive esports ecosystem where every player has a genuine opportunity to compete, improve, and succeed.
               </p>
             </motion.div>
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#FDEBDE]/20 pt-[32px]">
-              <h3 className="text-[#FDEBDE]/60 font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Vision</h3>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#FFFFFF]/20 pt-[32px]">
+              <h3 className="text-[#FFFFFF]/60 font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Vision</h3>
               <p className="text-white/90 text-xl md:text-2xl font-heading uppercase leading-tight font-light">
                 To build the strongest esports ecosystem by producing elite players, professional tournaments, and sustainable industry growth.
               </p>
@@ -79,7 +79,7 @@ export default function AboutPage() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-[64px] gap-x-[48px]">
               {CORE_VALUES.map((value, idx) => (
                 <motion.div key={idx} variants={fadeUp} className="group">
-                  <div className="text-[#810100] font-heading font-black text-4xl mb-[16px] opacity-40 group-hover:opacity-100 transition-opacity">0{idx + 1}</div>
+                  <div className="text-[#9DFF3F] font-heading font-black text-4xl mb-[16px] opacity-40 group-hover:opacity-100 transition-opacity">0{idx + 1}</div>
                   <h4 className="text-xl font-heading font-black text-white uppercase tracking-wider mb-[16px]">{value.title}</h4>
                   <p className="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed">{value.desc}</p>
                 </motion.div>
@@ -91,12 +91,12 @@ export default function AboutPage() {
             <motion.h3 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-2xl md:text-4xl font-heading font-black text-white uppercase tracking-wider mb-[40px] border-b border-[rgba(255,255,255,0.1)] pb-[24px]">Leadership & Core Team</motion.h3>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px] justify-center">
               {TEAM_MEMBERS.map((member, idx) => (
-                <motion.div key={idx} variants={fadeUp} className={`bg-[rgba(255,255,255,0.02)] border border-[rgba(253,235,222,0.06)] p-[32px] md:p-[40px] rounded-2xl flex flex-col items-center text-center ${idx >= 3 && TEAM_MEMBERS.length === 5 ? "lg:col-span-1.5" : ""}`}>
-                  <div className="w-[80px] h-[80px] rounded-full bg-[#810100]/10 border border-[#810100]/30 mb-[24px] flex items-center justify-center overflow-hidden">
-                    <span className="text-[#810100] font-heading font-black text-3xl uppercase">{member.name[0]}</span>
+                <motion.div key={idx} variants={fadeUp} className={`bg-[rgba(255,255,255,0.02)] border border-[rgba(157,255,63,0.18)] p-[32px] md:p-[40px] rounded-2xl flex flex-col items-center text-center ${idx >= 3 && TEAM_MEMBERS.length === 5 ? "lg:col-span-1.5" : ""}`}>
+                  <div className="w-[80px] h-[80px] rounded-full bg-[#9DFF3F]/10 border border-[#9DFF3F]/30 mb-[24px] flex items-center justify-center overflow-hidden">
+                    <span className="text-[#9DFF3F] font-heading font-black text-3xl uppercase">{member.name[0]}</span>
                   </div>
                   <h4 className="text-xl md:text-2xl font-heading font-black text-white mb-[8px]">{member.name}</h4>
-                  <p className="text-[#FDEBDE]/60 text-[10px] font-bold uppercase tracking-widest mb-[24px]">{member.role}</p>
+                  <p className="text-[#FFFFFF]/60 text-[10px] font-bold uppercase tracking-widest mb-[24px]">{member.role}</p>
                   <p className="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed mb-[24px] max-w-[240px] flex-grow">{member.desc}</p>
                   <div className="flex flex-wrap justify-center gap-2 mt-auto pt-[24px] border-t border-[rgba(255,255,255,0.05)] w-full">
                     {member.tags.map((tag, i) => (

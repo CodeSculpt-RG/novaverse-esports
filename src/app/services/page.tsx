@@ -1,75 +1,56 @@
-"use client";
-
-import React from "react";
-import { Navbar } from "@/components/Navbar";
+import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { SOCIAL_LINKS, SERVICES } from "@/lib/constants";
-import { motion } from "framer-motion";
+import { Navbar } from "@/components/Navbar";
+import { SOCIAL_LINKS } from "@/lib/constants";
+import { getServices } from "@/lib/data/content";
 
-export default function ServicesPage() {
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+export const metadata: Metadata = {
+  title: "Services | NovaVerse Esports",
+  description: "Esports IP creation, brand activations, white-label production, media content, and competitive gaming services.",
+};
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
+export default async function ServicesPage() {
+  const services = await getServices({ publishedOnly: true });
 
   return (
-    <main className="flex-grow bg-[#1B1716] text-white selection:bg-[#810100] selection:text-white">
+    <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
       <Navbar />
-
-      <section className="relative pt-[160px] pb-[80px] border-b border-[rgba(253,235,222,0.04)] bg-black/40">
-        <div className="container-base max-w-[900px] mx-auto text-center">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider mb-6 text-white">
-            Services
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-lg md:text-xl text-[rgba(255,255,255,0.72)] font-light leading-relaxed">
-            From IP creation and brand activations to white-label production and media rights management, NovaVerse delivers end-to-end esports solutions that drive measurable impact.
-          </motion.p>
+      <section className="relative border-b border-[rgba(157,255,63,0.10)] bg-black/40 pt-[160px] pb-[80px]">
+        <div className="container-base mx-auto max-w-[900px] text-center">
+          <h1 className="mb-6 font-heading text-4xl font-black uppercase tracking-wider text-white md:text-6xl">Services</h1>
+          <p className="text-lg font-light leading-relaxed text-white/72 md:text-xl">End-to-end esports solutions for brands, creators, teams, and communities.</p>
         </div>
       </section>
-
       <section className="section-padding">
         <div className="container-base">
-          <div className="flex flex-col gap-[120px]">
-            {SERVICES.map((service, idx) => (
-              <motion.div key={idx} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} className={`flex flex-col ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-[40px] md:gap-[80px]`}>
-                <motion.div variants={fadeUp} className="w-full md:w-1/2 aspect-[4/3] bg-[rgba(255,255,255,0.02)] border border-[rgba(253,235,222,0.06)] rounded-2xl flex items-center justify-center">
-                  <span className="text-[rgba(255,255,255,0.05)] font-heading font-black text-9xl">0{idx + 1}</span>
-                </motion.div>
-                <motion.div variants={fadeUp} className="w-full md:w-1/2 flex flex-col items-start">
-                  <span className="text-[#810100] font-heading font-black text-2xl mb-2 opacity-50">0{idx + 1}</span>
-                  <h2 className="text-3xl md:text-4xl font-heading font-black uppercase text-white mb-6">{service.title}</h2>
-                  <p className="text-[rgba(255,255,255,0.72)] text-base md:text-lg leading-relaxed mb-8">
-                    {service.description}
-                  </p>
-                  
-                  <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FDEBDE]/60 mb-4">What&apos;s Included</h4>
-                  <ul className="space-y-3 mb-10 w-full">
-                    {service.included.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-[rgba(255,255,255,0.8)]">
-                        <div className="w-1.5 h-1.5 bg-[#810100] rounded-full mt-1.5 flex-shrink-0"></div>
-                        <span>{item}</span>
+          <div className="flex flex-col gap-12">
+            {services.map((service, index) => (
+              <article key={service.id} className="grid items-center gap-8 rounded-lg border border-[rgba(157,255,63,0.18)] bg-white/[0.035] p-6 md:grid-cols-[0.55fr_1fr] md:p-8">
+                <div className="flex aspect-[4/3] items-center justify-center rounded-lg border border-[rgba(157,255,63,0.12)] bg-[#0B0F0D]">
+                  <span className="font-heading text-7xl font-black text-[#9DFF3F]/35">0{index + 1}</span>
+                </div>
+                <div>
+                  <p className="mb-3 font-heading text-2xl font-black text-[#9DFF3F]/70">0{index + 1}</p>
+                  <h2 className="mb-5 font-heading text-3xl font-black uppercase text-white md:text-4xl">{service.title}</h2>
+                  <p className="mb-7 text-base leading-relaxed text-white/72">{service.fullDescription ?? service.shortDescription}</p>
+                  <p className="mb-4 text-[10px] font-black uppercase tracking-[0.2em] text-white/55">What&apos;s Included</p>
+                  <ul className="mb-8 grid gap-3">
+                    {service.includedItems.map((item: string) => (
+                      <li key={item} className="flex gap-3 text-sm text-white/78">
+                        <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#9DFF3F]" />
+                        {item}
                       </li>
                     ))}
                   </ul>
-
-                  <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center h-[42px] px-8 rounded-full bg-[rgba(255,255,255,0.05)] border border-[rgba(253,235,222,0.12)] text-[#FDEBDE] font-heading font-bold uppercase text-[12px] tracking-wider hover:bg-[rgba(255,255,255,0.1)] transition-colors">
+                  <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex h-[42px] items-center justify-center rounded-full border border-[rgba(157,255,63,0.20)] bg-white/[0.05] px-8 font-heading text-[12px] font-bold uppercase tracking-wider text-white transition-colors hover:text-[#9DFF3F]">
                     Discuss Project
                   </a>
-                </motion.div>
-              </motion.div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
-
       <Footer />
     </main>
   );

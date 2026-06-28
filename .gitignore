@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI agents
+AGENTS.md
+CLAUDE.md
+
+# clerk configuration (can include secrets)
+/.clerk/

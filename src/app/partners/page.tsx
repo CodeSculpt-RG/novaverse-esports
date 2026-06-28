@@ -1,98 +1,55 @@
-"use client";
-
-import React from "react";
-import { Navbar } from "@/components/Navbar";
+import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { SOCIAL_LINKS } from "@/lib/constants";
-import { motion } from "framer-motion";
-import { Handshake, Target, Rocket } from "lucide-react";
+import { getPartners } from "@/lib/data/content";
 
-export default function PartnersPage() {
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+export const metadata: Metadata = {
+  title: "Partners | NovaVerse Esports",
+  description: "Partner with NovaVerse Esports for competitive gaming, youth culture, and digital-first brand engagement.",
+};
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
+export default async function PartnersPage() {
+  const partners = await getPartners({ publishedOnly: true });
 
   return (
-    <main className="flex-grow bg-[#1B1716] text-white selection:bg-[#810100] selection:text-white">
+    <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
       <Navbar />
-
-      <section className="relative pt-[160px] pb-[80px] border-b border-[rgba(253,235,222,0.04)] bg-black/40">
-        <div className="container-base max-w-[900px] mx-auto text-center">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider mb-6 text-white">
-            NovaVerse Partners
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-lg md:text-xl text-[rgba(255,255,255,0.72)] font-light leading-relaxed">
-            Collaborate with an esports ecosystem built for competitive gaming, youth culture, and digital-first brand engagement.
-          </motion.p>
+      <section className="relative border-b border-[rgba(157,255,63,0.10)] bg-black/40 pt-[160px] pb-[80px]">
+        <div className="container-base mx-auto max-w-[900px] text-center">
+          <h1 className="mb-6 font-heading text-4xl font-black uppercase tracking-wider text-white md:text-6xl">NovaVerse Partners</h1>
+          <p className="text-lg font-light leading-relaxed text-white/72 md:text-xl">Collaborate with an esports ecosystem built for competitive gaming and digital-first brand engagement.</p>
         </div>
       </section>
-
       <section className="section-padding">
         <div className="container-base">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-[720px] mx-auto text-center mb-[56px]">
-            <span className="text-[#810100] font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs mb-[16px] block">Official Sponsors</span>
-            <h2 className="text-3xl md:text-5xl font-heading font-black uppercase text-white mb-[24px]">Coming Soon</h2>
-            <p className="text-base md:text-lg text-[rgba(255,255,255,0.72)] font-light leading-relaxed max-w-[600px] mx-auto">
-              We are actively building partnerships with leading brands, gaming companies, and media platforms. Official partner announcements will be revealed soon.
-            </p>
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-[1000px] mx-auto mb-[120px] opacity-40 grayscale pointer-events-none">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <motion.div key={i} variants={fadeUp} className="bg-[rgba(255,255,255,0.02)] border border-[rgba(253,235,222,0.06)] p-[32px] rounded-2xl flex items-center justify-center min-h-[140px]">
-                <span className="font-heading font-black tracking-widest text-[rgba(255,255,255,0.2)] uppercase">Partner Logo</span>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mb-[56px] border-b border-[rgba(255,255,255,0.1)] pb-[24px] max-w-[1000px] mx-auto">
-            <h3 className="text-2xl md:text-4xl font-heading font-black uppercase text-white">Why Partner With Us</h3>
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1000px] mx-auto mb-[120px]">
-            {[
-              { icon: <Target size={32} />, title: "Targeted Reach", desc: "Connect directly with Gen Z and millennial gaming audiences through authentic, native integrations." },
-              { icon: <Handshake size={32} />, title: "Brand Synergy", desc: "Align your brand with premium competitive esports tournaments and community-driven events." },
-              { icon: <Rocket size={32} />, title: "Digital Amplification", desc: "Leverage our extensive network of creators, players, and media channels to maximize ROI." }
-            ].map((benefit, i) => (
-              <motion.div key={i} variants={fadeUp} className="bg-transparent border-t border-[#810100] pt-[32px] group">
-                <div className="text-[#810100] mb-[24px]">{benefit.icon}</div>
-                <h4 className="text-xl font-heading font-black text-white uppercase mb-[16px]">{benefit.title}</h4>
-                <p className="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed">{benefit.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-black/40 border border-[#810100]/20 rounded-2xl p-[40px] md:p-[64px] text-center max-w-[1000px] mx-auto relative overflow-hidden">
-            <div className="absolute inset-0" style={{ background: "radial-gradient(circle at center, rgba(129,1,0,0.15), transparent 70%)" }}></div>
-            <div className="relative z-10 max-w-[600px] mx-auto">
-              <h2 className="text-3xl md:text-4xl font-heading font-black uppercase text-white mb-[24px]">Ready To Collaborate?</h2>
-              <p className="text-base text-[rgba(255,255,255,0.72)] mb-[40px]">
-                Let&apos;s build a custom partnership strategy tailored to your brand&apos;s objectives.
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-[24px]">
-                <a href={SOCIAL_LINKS.LINKEDIN} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center h-[48px] px-8 rounded-full bg-gradient-to-br from-[#810100] to-[#630102] text-[#FDEBDE] font-heading font-bold uppercase text-[13px] tracking-wider hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto shadow-lg">
-                  Partner With NovaVerse
-                </a>
-                <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center h-[48px] px-8 rounded-full bg-[rgba(255,255,255,0.05)] border border-[rgba(253,235,222,0.12)] text-[#FDEBDE] font-heading font-bold uppercase text-[13px] tracking-wider hover:bg-[rgba(255,255,255,0.1)] transition-colors w-full sm:w-auto">
-                  Chat on WhatsApp
-                </a>
-              </div>
+          {partners.length === 0 ? (
+            <div className="mx-auto max-w-[760px] text-center">
+              <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#9DFF3F] md:text-xs">Official Sponsors</p>
+              <h2 className="font-heading text-3xl font-black uppercase text-white md:text-5xl">Coming Soon</h2>
+              <p className="mx-auto mt-6 max-w-[600px] text-base leading-relaxed text-white/72">We are actively building partnerships with leading brands, gaming companies, and media platforms.</p>
             </div>
-          </motion.div>
-
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {partners.map((partner) => (
+                <a key={partner.id} href={partner.websiteUrl ?? "#"} target={partner.websiteUrl ? "_blank" : undefined} rel="noopener noreferrer" className="rounded-lg border border-[rgba(157,255,63,0.18)] bg-white/[0.035] p-6 text-center transition-all hover:-translate-y-1 hover:border-[#9DFF3F]/45">
+                  <p className="font-heading text-xl font-black uppercase text-white">{partner.name}</p>
+                  <p className="mt-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#9DFF3F]">{partner.category ?? "Partner"}</p>
+                  <p className="mt-5 text-sm leading-relaxed text-white/62">{partner.description}</p>
+                </a>
+              ))}
+            </div>
+          )}
+          <div className="mx-auto mt-20 max-w-[900px] rounded-lg border border-[rgba(157,255,63,0.20)] bg-[#0B0F0D] p-8 text-center">
+            <h2 className="font-heading text-3xl font-black uppercase">Ready To Collaborate?</h2>
+            <p className="mx-auto mt-4 max-w-[560px] text-white/72">Let&apos;s build a custom partnership strategy tailored to your brand&apos;s objectives.</p>
+            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+              <a href={SOCIAL_LINKS.LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-full bg-[#9DFF3F] px-8 text-[13px] font-black uppercase tracking-[0.1em] text-black">Partner With NovaVerse</a>
+              <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-8 text-[13px] font-black uppercase tracking-[0.1em] text-white hover:text-[#9DFF3F]">Chat on WhatsApp</a>
+            </div>
+          </div>
         </div>
       </section>
-
       <Footer />
     </main>
   );

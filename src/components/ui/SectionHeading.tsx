@@ -11,7 +11,7 @@ export function SectionHeading({ tagline, title, subtitle, alignment = "center" 
   return (
     <div className={`mb-16 ${alignment === "center" ? "text-center" : "text-left"}`}>
       {tagline && (
-        <span className="inline-block text-brand-red font-bold uppercase tracking-[0.2em] text-xs mb-3">
+        <span className="inline-block text-brand-primary font-bold uppercase tracking-[0.2em] text-xs mb-3">
           {tagline}
         </span>
       )}
@@ -23,7 +23,7 @@ export function SectionHeading({ tagline, title, subtitle, alignment = "center" 
           {subtitle}
         </p>
       )}
-      <div className={`h-[2px] w-24 bg-gradient-to-r from-brand-red to-transparent mt-8 ${alignment === "center" ? "mx-auto" : ""}`}></div>
+      <div className={`h-[2px] w-24 bg-gradient-to-r from-brand-primary to-transparent mt-8 ${alignment === "center" ? "mx-auto" : ""}`}></div>
     </div>
   );
 }

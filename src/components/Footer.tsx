@@ -1,60 +1,59 @@
-import React from "react";
 import Link from "next/link";
 import { SOCIAL_LINKS, NAV_LINKS } from "@/lib/constants";
-import { Disc, Camera, Tv, Briefcase, MessageCircle } from "lucide-react"; 
+import { Gamepad2 } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-transparent border-t border-white/5 py-12 md:py-16">
+    <footer className="border-t border-[rgba(157,255,63,0.18)] bg-[#050806] py-10 md:py-12">
       <div className="container-base">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 md:gap-4 mb-12">
-          
-          <div className="md:w-1/3 flex flex-col items-start text-left">
-            <Link href="/" className="text-2xl font-heading font-black text-white flex items-center gap-2 mb-2 tracking-widest">
-              <span className="text-brand-primary">NOVA</span>VERSE
+        <div className="grid gap-10 text-center md:grid-cols-[1.2fr_1fr_1.1fr] md:text-left">
+          <div className="flex flex-col items-center md:items-start">
+            <Link href="/" className="mb-3 flex flex-col items-center font-heading uppercase leading-none md:items-start">
+              <span className="text-[24px] font-black tracking-[0.14em] text-white">
+                <span className="text-[#9DFF3F] drop-shadow-[0_0_14px_rgba(157,255,63,0.35)]">NOVA</span> VERSE
+              </span>
+              <span className="mt-1 text-[9px] font-bold tracking-[0.32em] text-white/65">ESPORTS</span>
             </Link>
-            <p className="text-white/60 font-light leading-relaxed max-w-[280px] text-sm">
-              Building India&apos;s next generation esports ecosystem.
+            <p className="max-w-[360px] text-sm leading-relaxed text-white/70">
+              India&apos;s next-generation esports ecosystem built for tournaments, teams, creators, and competitive gaming culture.
             </p>
           </div>
 
-          <div className="md:w-1/3 flex justify-start md:justify-center w-full md:w-auto">
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 text-white/60 text-[11px] md:text-xs font-semibold tracking-wider uppercase">
-              {NAV_LINKS.slice(0, 4).map(link => (
+          <nav className="flex flex-col items-center md:items-start">
+            <p className="mb-4 text-[10px] font-black uppercase tracking-[0.24em] text-[#9DFF3F]">Quick Links</p>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white/62">
+              {NAV_LINKS.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-brand-primary transition-colors">{link.name}</Link>
+                  <Link href={link.href} className="transition-colors hover:text-[#9DFF3F]">{link.name}</Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="md:w-1/3 flex justify-start md:justify-end gap-5">
-            <a href={SOCIAL_LINKS.DISCORD} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors" aria-label="Discord">
-              <Disc size={20} />
+          <div className="flex flex-col items-center md:items-end">
+            <p className="mb-4 text-[10px] font-black uppercase tracking-[0.24em] text-[#9DFF3F]">Community</p>
+            <a
+              href={SOCIAL_LINKS.DISCORD}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-[rgba(157,255,63,0.24)] bg-white/[0.04] px-5 text-[12px] font-black uppercase tracking-[0.12em] text-white transition-all hover:-translate-y-0.5 hover:border-[#9DFF3F] hover:text-[#9DFF3F] hover:shadow-[0_0_24px_rgba(157,255,63,0.18)]"
+            >
+              <Gamepad2 className="mr-2" size={17} />
+              Join Discord
             </a>
-            <a href={SOCIAL_LINKS.INSTAGRAM} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors" aria-label="Instagram">
-              <Camera size={20} />
-            </a>
-            <a href={SOCIAL_LINKS.YOUTUBE} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors" aria-label="YouTube">
-              <Tv size={20} />
-            </a>
-            <a href={SOCIAL_LINKS.LINKEDIN} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors" aria-label="LinkedIn">
-              <Briefcase size={20} />
-            </a>
-            <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors" aria-label="WhatsApp">
-              <MessageCircle size={20} />
-            </a>
+            <p className="mt-4 max-w-[300px] text-sm leading-relaxed text-white/55 md:text-right">
+              Match updates, team registration, community drops, and tournament announcements.
+            </p>
           </div>
-          
         </div>
 
-        <div className="border-t border-[rgba(253,235,222,0.08)] pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[rgba(157,255,63,0.12)] pt-5 text-center md:flex-row md:text-left">
+          <p className="text-[10px] font-medium uppercase tracking-widest text-white/42 md:text-xs">
             &copy; 2026 NovaVerse Esports. All Rights Reserved.
           </p>
-          <div className="flex gap-6 text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
+          <div className="flex gap-6 text-[10px] font-medium uppercase tracking-widest text-white/42 md:text-xs">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#9DFF3F]">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="transition-colors hover:text-[#9DFF3F]">Terms of Service</Link>
           </div>
         </div>
       </div>
