@@ -1,13 +1,9 @@
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hi NovaVerse Esports, I would like to connect with your team about tournaments, team registration, or partnerships."
-);
-
 export const SOCIAL_LINKS = {
   DISCORD: "https://discord.com/invite/d7ebM3ESvm",
   INSTAGRAM: "https://www.instagram.com/novaverseesports.in",
   YOUTUBE: "https://www.youtube.com/@NovaVerseEsportsIN",
   LINKEDIN: "https://www.linkedin.com/company/novaverseesports",
-  WHATSAPP: `https://wa.me/919569196327?text=${WHATSAPP_MESSAGE}`,
+  WHATSAPP: "https://whatsapp.com/channel/0029Vb8fRnC0VycKJ0fOGW2i",
 };
 
 export const NAV_LINKS = [
@@ -158,7 +154,61 @@ export const CORE_VALUES = [
 export const TEAM_MEMBERS = [
   { name: "Sarvesh Raikvar", role: "Founder & Chief Executive Officer", desc: "Leading the strategic vision and long-term ecosystem growth of NovaVerse Esports.", tags: ["Strategy", "Leadership", "Esports Business"] },
   { name: "Varun Yadav", role: "Chief Operating Officer", desc: "Driving operational excellence, daily management, and organizational scaling.", tags: ["Operations", "Management", "Execution"] },
-  { name: "Rohit Pal", role: "Partnership & Sponsorship Lead", desc: "Connecting global brands with the esports audience through premium integrations.", tags: ["Sponsorships", "B2B", "Brand Growth"] },
-  { name: "G Rahul", role: "Technical Lead", desc: "Architecting the digital platforms and technological infrastructure powering NovaVerse.", tags: ["Engineering", "Platform", "Innovation"] },
-  { name: "Aadi (Shadow)", role: "League Operations Lead", desc: "Ensuring flawless execution, competitive integrity, and smooth tournament experiences.", tags: ["Tournaments", "Operations", "Rulebooks"] }
+  { name: "Rohit Pal", role: "Partnership & Sponsorship Director", desc: "Connecting global brands with the esports audience through premium integrations.", tags: ["Sponsorships", "B2B", "Brand Growth"] },
+  { name: "G Rahul", role: "Technical Director", desc: "Architecting the digital platforms and technological infrastructure powering NovaVerse.", tags: ["Engineering", "Platform", "Innovation"] },
+  { name: "Aadi (Shadow)", role: "League Operations Director", desc: "Ensuring flawless execution, competitive integrity, and smooth tournament experiences.", tags: ["Tournaments", "Operations", "Rulebooks"] },
+  { name: "Ananya Sharma", role: "Marketing & Communications Director", desc: "Designing high-impact digital campaigns, community activations, and public relations strategies.", tags: ["Marketing", "PR", "Branding"] },
+  { name: "Vikram Malhotra", role: "Talent & Creator Management Director", desc: "Nurturing creative talent, streaming personalities, and professional rosters across esports platforms.", tags: ["Talent", "Creators", "Content"] },
+  { name: "Rohan Deshmukh", role: "Finance & Compliance Officer", desc: "Overseeing financial planning, tournament prize distributions, and corporate compliance frameworks.", tags: ["Finance", "Legal", "Compliance"] }
+];
+
+export const BLOGS_FALLBACK = [
+  {
+    id: "ews-india-partnership",
+    slug: "ews-india-partnership",
+    title: "NovaVerse partners with EWS India to champion player welfare",
+    category: "Partnership",
+    excerpt: "NovaVerse Esports announces a strategic partnership with Esports Welfare Society India (EWS India) to establish institutional support, mental health resources, and career transition programs for professional players.",
+    content: `[sample - pending confirmation]
+
+In a major step forward for the Indian esports ecosystem, NovaVerse Esports has announced a comprehensive partnership with the Esports Welfare Society India (EWS India). This initiative aims to address the critical need for structured support systems for professional and amateur gamers across the country.
+
+Under this new welfare framework, players participating in NovaVerse tournaments will gain access to:
+- Mental health counseling and sports psychology sessions.
+- Physical wellness workshops (ergonomics, posture, injury prevention).
+- Career transition guidance and professional skill development.
+
+"The physical and mental well-being of players has often been overlooked in the rapid rise of competitive gaming. Through this collaboration with EWS India, we want to set a new standard for player care in South Asia," said Sarvesh Raikvar, CEO of NovaVerse Esports.
+
+Full details of the program and partnership rollout schedule will be shared in the coming weeks.`,
+    coverImageUrl: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800",
+    isFeatured: true,
+    isPublished: true,
+    publishedAt: new Date("2026-07-09T00:00:00Z"),
+    createdAt: new Date("2026-07-09T00:00:00Z"),
+    updatedAt: new Date("2026-07-09T00:00:00Z")
+  },
+  {
+    id: "importance-of-esports-welfare",
+    slug: "importance-of-esports-welfare",
+    title: "How Esports Welfare Initiatives are shaping the future of Indian Gaming",
+    category: "Welfare",
+    excerpt: "A deep dive into the importance of player welfare, mental health, and institutional support in the growing South Asian competitive scene.",
+    content: `[sample - pending confirmation]
+
+As esports transitions from a passion-driven pursuit to a multi-million dollar professional career path in India, the pressure on young athletes has reached an all-time high. Long practice hours, high-stakes competition, and career instability are common challenges faced by professional gamers.
+
+Esports Welfare Society India (EWS India) has been at the forefront of advocacy for player-centric reforms. Key areas of focus include:
+- Contractual protections and minimum wage standards.
+- Educational resources for parents to foster understanding of esports careers.
+- Creating clear avenues for physical rehabilitation for repetitive strain injuries.
+
+By integrating these welfare principles directly into tournament operations, organizations like NovaVerse are ensuring that the future of Indian esports is not just competitive, but sustainable. Supporting the athletes who build the show is the first step towards global excellence.`,
+    coverImageUrl: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800",
+    isFeatured: false,
+    isPublished: true,
+    publishedAt: new Date("2026-07-08T00:00:00Z"),
+    createdAt: new Date("2026-07-08T00:00:00Z"),
+    updatedAt: new Date("2026-07-08T00:00:00Z")
+  }
 ];

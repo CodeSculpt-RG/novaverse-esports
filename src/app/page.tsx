@@ -171,7 +171,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-white/35 bg-white/5 px-8 text-[13px] font-black uppercase tracking-[0.1em] text-white transition-colors hover:border-[#9DFF3F] hover:text-[#9DFF3F]"
               >
-                Chat on WhatsApp
+                WhatsApp Channel
               </a>
             </div>
           </motion.div>

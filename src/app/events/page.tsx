@@ -48,25 +48,51 @@ export default async function EventsPage() {
   );
 }
 
+// Game-to-background-image mapping for event cards
+const GAME_BG: Record<string, string> = {
+  "BGMI":       "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800",
+  "Free Fire":  "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800",
+  "Valorant":   "https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=800",
+  "CS2":        "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800",
+  "default":    "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800",
+};
+
 function EventGrid({ events }: { events: Array<Awaited<ReturnType<typeof getEvents>>[number]> }) {
   return (
     <div className="mx-auto mb-16 grid max-w-[1000px] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {events.map((event) => (
-        <article key={event.id} className={`flex min-h-[300px] flex-col rounded-lg border border-[rgba(157,255,63,0.18)] bg-white/[0.035] p-6 ${event.status === "cancelled" ? "opacity-60 grayscale" : ""}`}>
-          <div className="mb-5 flex items-start justify-between gap-4">
-            <span className="rounded-full border border-[rgba(157,255,63,0.28)] px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#9DFF3F]">{event.game}</span>
-            <span className="text-[10px] font-black uppercase tracking-[0.14em] text-white/55">{event.status}</span>
-          </div>
-          <h4 className="mb-7 font-heading text-xl font-black uppercase text-white md:text-2xl">{event.title}</h4>
-          <div className="mt-auto space-y-3 text-sm">
-            <Row label="Prize Pool" value={event.prizePool ?? "TBA"} />
-            <Row label="Slots" value={event.totalSlots ?? "TBA"} />
-            <Row label="Date" value={event.eventDate ? event.eventDate.toLocaleDateString("en-IN", { month: "long", year: "numeric" }) : "TBA"} />
-            <Row label="Type" value={event.eventType ?? "Online"} />
-          </div>
-          {event.note && <p className="mt-5 rounded-md border border-[rgba(157,255,63,0.16)] bg-[rgba(157,255,63,0.06)] p-3 text-xs italic text-white/62">{event.note}</p>}
-        </article>
-      ))}
+      {events.map((event) => {
+        const bgImage = GAME_BG[event.game ?? ""] ?? GAME_BG["default"];
+        return (
+          <article
+            key={event.id}
+            className={`group relative flex min-h-[300px] flex-col overflow-hidden rounded-lg border border-[rgba(157,255,63,0.18)] ${event.status === "cancelled" ? "opacity-60 grayscale" : ""}`}
+          >
+            {/* Background image */}
+            <div
+              className="absolute inset-0 z-0 bg-cover bg-center opacity-[0.15] transition-opacity duration-500 group-hover:opacity-[0.22]"
+              style={{ backgroundImage: `url(${bgImage})` }}
+            />
+            {/* Dark overlay */}
+            <div className="absolute inset-0 z-0 bg-[rgba(5,8,6,0.82)]" />
+
+            {/* Foreground content */}
+            <div className="relative z-10 flex h-full flex-col p-6">
+              <div className="mb-5 flex items-start justify-between gap-4">
+                <span className="rounded-full border border-[rgba(157,255,63,0.28)] px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#9DFF3F]">{event.game}</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.14em] text-white/55">{event.status}</span>
+              </div>
+              <h4 className="mb-7 font-heading text-xl font-black uppercase text-white md:text-2xl">{event.title}</h4>
+              <div className="mt-auto space-y-3 text-sm">
+                <Row label="Prize Pool" value={event.prizePool ?? "TBA"} />
+                <Row label="Slots" value={event.totalSlots ?? "TBA"} />
+                <Row label="Date" value={event.eventDate ? event.eventDate.toLocaleDateString("en-IN", { month: "long", year: "numeric" }) : "TBA"} />
+                <Row label="Type" value={event.eventType ?? "Online"} />
+              </div>
+              {event.note && <p className="mt-5 rounded-md border border-[rgba(157,255,63,0.16)] bg-[rgba(157,255,63,0.06)] p-3 text-xs italic text-white/62">{event.note}</p>}
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
@@ -79,3 +105,4 @@ function Row({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
+

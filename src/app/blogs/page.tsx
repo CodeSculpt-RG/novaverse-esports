@@ -36,10 +36,32 @@ export default async function BlogsPage() {
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {blogs.map((blog) => (
-                <Link key={blog.id} href={`/blogs/${blog.slug}`} className="group rounded-lg border border-[rgba(157,255,63,0.18)] bg-white/[0.035] p-6 transition-all hover:-translate-y-1 hover:border-[#9DFF3F]/45">
-                  <p className="mb-5 text-[10px] font-black uppercase tracking-[0.22em] text-[#9DFF3F]">{blog.category ?? "NovaVerse"}</p>
-                  <h2 className="font-heading text-2xl font-black uppercase leading-tight text-white group-hover:text-[#9DFF3F]">{blog.title}</h2>
-                  <p className="mt-5 line-clamp-3 text-sm leading-relaxed text-white/62">{blog.excerpt}</p>
+                <Link
+                  key={blog.id}
+                  href={`/blogs/${blog.slug}`}
+                  className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-lg border border-[rgba(157,255,63,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9DFF3F]/45 hover:shadow-[0_20px_55px_rgba(157,255,63,0.10)]"
+                >
+                  {/* Article cover image background */}
+                  {blog.coverImageUrl && (
+                    <div
+                      className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                      style={{ backgroundImage: `url(${blog.coverImageUrl})` }}
+                    />
+                  )}
+                  {/* Heavy bottom-up gradient overlay for legibility */}
+                  <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#050806] via-[#050806]/80 to-transparent" />
+                  {/* If no cover image, apply a subtle base */}
+                  {!blog.coverImageUrl && (
+                    <div className="absolute inset-0 z-0 bg-white/[0.035]" />
+                  )}
+
+                  {/* Foreground content — pinned to bottom */}
+                  <div className="relative z-10 mt-auto flex flex-col p-6">
+                    <p className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#9DFF3F]">{blog.category ?? "NovaVerse"}</p>
+                    <h2 className="font-heading text-2xl font-black uppercase leading-tight text-white transition-colors group-hover:text-[#9DFF3F]">{blog.title}</h2>
+                    <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-white/62">{blog.excerpt}</p>
+                    <span className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#9DFF3F]/70 transition-colors group-hover:text-[#9DFF3F]">Read Article →</span>
+                  </div>
                 </Link>
               ))}
             </div>

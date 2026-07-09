@@ -1,5 +1,5 @@
 import "server-only";
-import { EVENTS, SERVICES, TEAM_MEMBERS, SOCIAL_LINKS } from "@/lib/constants";
+import { EVENTS, SERVICES, TEAM_MEMBERS, SOCIAL_LINKS, BLOGS_FALLBACK } from "@/lib/constants";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -51,7 +51,14 @@ export async function getBlogs({ publishedOnly = false, featuredOnly = false, ta
     const { data, error } = await query;
     if (error) throw error;
     
-    return (data || []).map(blog => ({
+    if (!data || data.length === 0) {
+      let fallback = BLOGS_FALLBACK;
+      if (featuredOnly) fallback = fallback.filter(b => b.isFeatured);
+      if (publishedOnly) fallback = fallback.filter(b => b.isPublished);
+      return fallback.slice(0, take);
+    }
+
+    return data.map(blog => ({
       ...blog,
       coverImageUrl: blog.cover_image_url,
       isFeatured: blog.is_featured,
@@ -61,7 +68,10 @@ export async function getBlogs({ publishedOnly = false, featuredOnly = false, ta
       updatedAt: new Date(blog.updated_at),
     }));
   } catch {
-    return [];
+    let fallback = BLOGS_FALLBACK;
+    if (featuredOnly) fallback = fallback.filter(b => b.isFeatured);
+    if (publishedOnly) fallback = fallback.filter(b => b.isPublished);
+    return fallback.slice(0, take);
   }
 }
 
@@ -69,7 +79,12 @@ export async function getBlogBySlug(slug: string) {
   try {
     const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase.from("blogs").select("*").eq("slug", slug).eq("is_published", true).single();
-    if (error) return null;
+    
+    if (error || !data) {
+      const fallback = BLOGS_FALLBACK.find(b => b.slug === slug && b.isPublished);
+      return fallback || null;
+    }
+    
     return {
       ...data,
       coverImageUrl: data.cover_image_url,
@@ -80,7 +95,8 @@ export async function getBlogBySlug(slug: string) {
       updatedAt: new Date(data.updated_at),
     };
   } catch {
-    return null;
+    const fallback = BLOGS_FALLBACK.find(b => b.slug === slug && b.isPublished);
+    return fallback || null;
   }
 }
 

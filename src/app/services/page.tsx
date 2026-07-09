@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   description: "Esports IP creation, brand activations, white-label production, media content, and competitive gaming services.",
 };
 
+const serviceImages = [
+  "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800", // Curate IP's (Esports Event/Stage)
+  "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800", // Brand Activation (Gaming Controller/Setup)
+  "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800", // White Label Production (Broadcast Camera/Stage)
+  "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800", // Media Content Production (Audio/Video Studio)
+  "https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=800", // Media Rights (Global digital network/screens)
+];
+
 export default async function ServicesPage() {
   const services = await getServices({ publishedOnly: true });
 
@@ -26,8 +34,12 @@ export default async function ServicesPage() {
           <div className="flex flex-col gap-12">
             {services.map((service, index) => (
               <article key={service.id} className="grid items-center gap-8 rounded-lg border border-[rgba(157,255,63,0.18)] bg-white/[0.035] p-6 md:grid-cols-[0.55fr_1fr] md:p-8">
-                <div className="flex aspect-[4/3] items-center justify-center rounded-lg border border-[rgba(157,255,63,0.12)] bg-[#0B0F0D]">
-                  <span className="font-heading text-7xl font-black text-[#9DFF3F]/35">0{index + 1}</span>
+                <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border border-[rgba(157,255,63,0.12)] bg-[#0B0F0D]">
+                  <div 
+                    className="absolute inset-0 bg-cover bg-center opacity-15"
+                    style={{ backgroundImage: `url(${serviceImages[index % serviceImages.length]})` }}
+                  />
+                  <span className="relative z-10 font-heading text-7xl font-black text-[#9DFF3F]/35">0{index + 1}</span>
                 </div>
                 <div>
                   <p className="mb-3 font-heading text-2xl font-black text-[#9DFF3F]/70">0{index + 1}</p>
@@ -42,7 +54,7 @@ export default async function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex h-[42px] items-center justify-center rounded-full border border-[rgba(157,255,63,0.20)] bg-white/[0.05] px-8 font-heading text-[12px] font-bold uppercase tracking-wider text-white transition-colors hover:text-[#9DFF3F]">
+                  <a href="mailto:contact@novaverseesports.in" className="inline-flex h-[42px] items-center justify-center rounded-full border border-[rgba(157,255,63,0.20)] bg-white/[0.05] px-8 font-heading text-[12px] font-bold uppercase tracking-wider text-white transition-colors hover:text-[#9DFF3F]">
                     Discuss Project
                   </a>
                 </div>

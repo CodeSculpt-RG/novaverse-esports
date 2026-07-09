@@ -45,7 +45,7 @@ export default async function PartnersPage() {
             <p className="mx-auto mt-4 max-w-[560px] text-white/72">Let&apos;s build a custom partnership strategy tailored to your brand&apos;s objectives.</p>
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
               <a href={SOCIAL_LINKS.LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-full bg-[#9DFF3F] px-8 text-[13px] font-black uppercase tracking-[0.1em] text-black">Partner With NovaVerse</a>
-              <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-8 text-[13px] font-black uppercase tracking-[0.1em] text-white hover:text-[#9DFF3F]">Chat on WhatsApp</a>
+              <a href={SOCIAL_LINKS.WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-8 text-[13px] font-black uppercase tracking-[0.1em] text-white hover:text-[#9DFF3F]">WhatsApp Channel</a>
             </div>
           </div>
         </div>

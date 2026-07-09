@@ -5,7 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SOCIAL_LINKS } from "@/lib/constants";
 import { motion } from "framer-motion";
-import { BriefcaseBusiness, Camera, Clapperboard, Gamepad2, MailCheck, MessageCircleMore } from "lucide-react";
+import { BriefcaseBusiness, Camera, Clapperboard, Gamepad2, MailCheck, Megaphone } from "lucide-react";
 
 export default function ContactPage() {
   const fadeUp = {
@@ -51,7 +51,7 @@ export default function ContactPage() {
                 { icon: <Camera size={32} className="md:w-8 md:h-8" />, label: "Instagram", url: SOCIAL_LINKS.INSTAGRAM },
                 { icon: <Clapperboard size={32} className="md:w-8 md:h-8" />, label: "YouTube", url: SOCIAL_LINKS.YOUTUBE },
                 { icon: <BriefcaseBusiness size={32} className="md:w-8 md:h-8" />, label: "LinkedIn", url: SOCIAL_LINKS.LINKEDIN },
-                { icon: <MessageCircleMore size={32} className="md:w-8 md:h-8" />, label: "WhatsApp", url: SOCIAL_LINKS.WHATSAPP },
+                { icon: <Megaphone size={32} className="md:w-8 md:h-8" />, label: "WhatsApp Channel", url: SOCIAL_LINKS.WHATSAPP },
               ].map((social, idx) => (
                 <motion.div key={idx} variants={fadeUp} className="flex flex-col items-center gap-[16px] group">
                   <a 

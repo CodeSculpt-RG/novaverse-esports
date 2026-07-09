@@ -62,13 +62,13 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[40px] md:gap-[80px] max-w-[1000px] mx-auto mb-[120px]">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#9DFF3F] pt-[32px]">
               <h3 className="text-[#9DFF3F] font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Mission</h3>
-              <p className="text-white/90 text-xl md:text-2xl font-heading uppercase leading-tight font-light">
+              <p className="text-white/90 text-lg md:text-xl font-sans normal-case tracking-normal leading-relaxed font-light">
                 To build the most comprehensive and inclusive esports ecosystem where every player has a genuine opportunity to compete, improve, and succeed.
               </p>
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#FFFFFF]/20 pt-[32px]">
               <h3 className="text-[#FFFFFF]/60 font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Vision</h3>
-              <p className="text-white/90 text-xl md:text-2xl font-heading uppercase leading-tight font-light">
+              <p className="text-white/90 text-lg md:text-xl font-sans normal-case tracking-normal leading-relaxed font-light">
                 To build the strongest esports ecosystem by producing elite players, professional tournaments, and sustainable industry growth.
               </p>
             </motion.div>
@@ -89,19 +89,34 @@ export default function AboutPage() {
 
           <div className="max-w-[1000px] mx-auto">
             <motion.h3 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-2xl md:text-4xl font-heading font-black text-white uppercase tracking-wider mb-[40px] border-b border-[rgba(255,255,255,0.1)] pb-[24px]">Leadership & Core Team</motion.h3>
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px] justify-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="flex flex-wrap gap-[24px] justify-center">
               {TEAM_MEMBERS.map((member, idx) => (
-                <motion.div key={idx} variants={fadeUp} className={`bg-[rgba(255,255,255,0.02)] border border-[rgba(157,255,63,0.18)] p-[32px] md:p-[40px] rounded-2xl flex flex-col items-center text-center ${idx >= 3 && TEAM_MEMBERS.length === 5 ? "lg:col-span-1.5" : ""}`}>
-                  <div className="w-[80px] h-[80px] rounded-full bg-[#9DFF3F]/10 border border-[#9DFF3F]/30 mb-[24px] flex items-center justify-center overflow-hidden">
-                    <span className="text-[#9DFF3F] font-heading font-black text-3xl uppercase">{member.name[0]}</span>
-                  </div>
-                  <h4 className="text-xl md:text-2xl font-heading font-black text-white mb-[8px]">{member.name}</h4>
-                  <p className="text-[#FFFFFF]/60 text-[10px] font-bold uppercase tracking-widest mb-[24px]">{member.role}</p>
-                  <p className="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed mb-[24px] max-w-[240px] flex-grow">{member.desc}</p>
-                  <div className="flex flex-wrap justify-center gap-2 mt-auto pt-[24px] border-t border-[rgba(255,255,255,0.05)] w-full">
-                    {member.tags.map((tag, i) => (
-                      <span key={i} className="text-[9px] text-[rgba(255,255,255,0.4)] border border-[rgba(255,255,255,0.1)] px-3 py-1 rounded-full uppercase tracking-wider">{tag}</span>
-                    ))}
+                <motion.div
+                  key={idx}
+                  variants={fadeUp}
+                  className="relative overflow-hidden bg-[rgba(255,255,255,0.02)] border border-[rgba(157,255,63,0.18)] rounded-2xl flex flex-col items-center text-center w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+                >
+                  {/* Cinematic studio-lighting background texture */}
+                  <div
+                    className="absolute inset-0 z-0 bg-cover bg-center opacity-[0.10]"
+                    style={{ backgroundImage: "url(https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?q=80&w=800)" }}
+                  />
+                  {/* Dark overlay */}
+                  <div className="absolute inset-0 z-0 bg-[#050806]/70" />
+
+                  {/* Foreground content */}
+                  <div className="relative z-10 flex flex-col items-center text-center w-full p-[32px] md:p-[40px]">
+                    <div className="w-[80px] h-[80px] rounded-full bg-[#9DFF3F]/10 border border-[#9DFF3F]/30 mb-[24px] flex items-center justify-center overflow-hidden">
+                      <span className="text-[#9DFF3F] font-heading font-black text-3xl uppercase">{member.name[0]}</span>
+                    </div>
+                    <h4 className="text-xl md:text-2xl font-heading font-black text-white mb-[8px]">{member.name}</h4>
+                    <p className="text-[#FFFFFF]/60 text-[10px] font-bold uppercase tracking-widest mb-[24px]">{member.role}</p>
+                    <p className="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed mb-[24px] max-w-[240px] flex-grow">{member.desc}</p>
+                    <div className="flex flex-wrap justify-center gap-2 mt-auto pt-[24px] border-t border-[rgba(255,255,255,0.05)] w-full">
+                      {member.tags.map((tag, i) => (
+                        <span key={i} className="text-[9px] text-[rgba(255,255,255,0.4)] border border-[rgba(255,255,255,0.1)] px-3 py-1 rounded-full uppercase tracking-wider">{tag}</span>
+                      ))}
+                    </div>
                   </div>
                 </motion.div>
               ))}

@@ -23,8 +23,8 @@
   --color-brand-muted: var(--color-muted-green);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), sans-serif;
-  --font-heading: var(--font-orbitron), sans-serif;
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-heading: var(--font-poppins), sans-serif;
 }
 
 body {
