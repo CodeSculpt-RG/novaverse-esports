@@ -39,8 +39,8 @@ export default function Home() {
       <section className="section-padding cyber-grid">
         <div className="container-base">
           <SectionHeader
-            eyebrow="Built For Esports Growth"
-            title="India's Next-Generation Esports Ecosystem"
+            eyebrow="Built For Next Esports Universe"
+            title="Next-Generation Esports Ecosystem"
             description="NovaVerse helps players, creators, communities, and brands build meaningful presence in competitive gaming through tournaments, production, content, and partnerships."
           />
 

@@ -67,13 +67,21 @@ export default function ContactPage() {
               ))}
             </motion.div>
 
-            <motion.div variants={fadeUp} className="border-t border-[rgba(255,255,255,0.1)] pt-[48px] w-full max-w-[400px]">
-              <a href="mailto:contact@novaverseesports.in" className="flex items-center justify-center gap-4 text-[rgba(255,255,255,0.72)] hover:text-white transition-colors group">
-                <div className="w-[48px] h-[48px] rounded-full bg-[rgba(255,255,255,0.05)] flex items-center justify-center group-hover:bg-[rgba(255,255,255,0.1)] transition-colors">
-                  <MailCheck size={20} />
+            <motion.div variants={fadeUp} className="border-t border-[rgba(255,255,255,0.1)] pt-[48px] w-full max-w-[600px] mt-[12px]">
+              <h3 className="text-2xl md:text-3xl font-heading font-black uppercase text-white mb-6">Send Us a Message</h3>
+              <form action="https://formspree.io/f/mojzgzjy" method="POST" className="flex flex-col gap-5 text-left w-full">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="email" className="text-sm text-[rgba(255,255,255,0.72)] uppercase tracking-wider font-bold">Email Address</label>
+                  <input type="email" id="email" name="email" required className="bg-[rgba(255,255,255,0.05)] border border-[rgba(157,255,63,0.20)] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#9DFF3F] transition-colors" placeholder="your@email.com" />
                 </div>
-                <span className="font-heading font-bold tracking-wider text-sm md:text-base">contact@novaverseesports.in</span>
-              </a>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="message" className="text-sm text-[rgba(255,255,255,0.72)] uppercase tracking-wider font-bold">Message</label>
+                  <textarea id="message" name="message" required rows={5} className="bg-[rgba(255,255,255,0.05)] border border-[rgba(157,255,63,0.20)] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#9DFF3F] transition-colors resize-none" placeholder="How can we help?"></textarea>
+                </div>
+                <button type="submit" className="mt-2 bg-[#9DFF3F] text-black font-bold uppercase tracking-wider py-4 px-8 rounded-full hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(157,255,63,0.25)] transition-all self-center md:self-start w-full md:w-auto">
+                  Send Message
+                </button>
+              </form>
             </motion.div>
           </motion.div>
         </div>

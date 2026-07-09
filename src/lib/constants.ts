@@ -156,10 +156,7 @@ export const TEAM_MEMBERS = [
   { name: "Varun Yadav", role: "Chief Operating Officer", desc: "Driving operational excellence, daily management, and organizational scaling.", tags: ["Operations", "Management", "Execution"] },
   { name: "Rohit Pal", role: "Partnership & Sponsorship Director", desc: "Connecting global brands with the esports audience through premium integrations.", tags: ["Sponsorships", "B2B", "Brand Growth"] },
   { name: "G Rahul", role: "Technical Director", desc: "Architecting the digital platforms and technological infrastructure powering NovaVerse.", tags: ["Engineering", "Platform", "Innovation"] },
-  { name: "Aadi (Shadow)", role: "League Operations Director", desc: "Ensuring flawless execution, competitive integrity, and smooth tournament experiences.", tags: ["Tournaments", "Operations", "Rulebooks"] },
-  { name: "Ananya Sharma", role: "Marketing & Communications Director", desc: "Designing high-impact digital campaigns, community activations, and public relations strategies.", tags: ["Marketing", "PR", "Branding"] },
-  { name: "Vikram Malhotra", role: "Talent & Creator Management Director", desc: "Nurturing creative talent, streaming personalities, and professional rosters across esports platforms.", tags: ["Talent", "Creators", "Content"] },
-  { name: "Rohan Deshmukh", role: "Finance & Compliance Officer", desc: "Overseeing financial planning, tournament prize distributions, and corporate compliance frameworks.", tags: ["Finance", "Legal", "Compliance"] }
+  { name: "Aadi (Shadow)", role: "League Operations Director", desc: "Ensuring flawless execution, competitive integrity, and smooth tournament experiences.", tags: ["Tournaments", "Operations", "Rulebooks"] }
 ];
 
 export const BLOGS_FALLBACK = [

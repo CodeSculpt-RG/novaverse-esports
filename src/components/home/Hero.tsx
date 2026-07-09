@@ -36,7 +36,7 @@ export function Hero() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(157,255,63,0.45)] bg-[rgba(157,255,63,0.08)] px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#9DFF3F] shadow-[0_0_28px_rgba(157,255,63,0.16)] md:text-xs"
           >
             <Zap size={14} />
-            India&apos;s Premier Esports Organisation
+            Premier Esports Ecosystem
           </motion.div>
 
           <motion.h1
@@ -54,7 +54,7 @@ export function Hero() {
             variants={fadeUp}
             className="mt-7 max-w-[640px] text-[15px] leading-relaxed text-white/75 md:text-lg"
           >
-            NovaVerse runs elite tournaments, builds champion teams, and defines the future of Indian esports.
+            NovaVerse runs elite tournaments, builds champion teams, and defines the future of global esports.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-10 flex w-full max-w-[460px] flex-col gap-4 sm:flex-row md:max-w-none">

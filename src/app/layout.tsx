@@ -10,11 +10,11 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "NovaVerse Esports | India's Next-Generation Esports Universe",
+  title: "NovaVerse Esports | Next-Generation Esports Universe",
   description: "Built for players, creators, tournaments, and competitive gaming culture.",
   openGraph: {
     title: "NovaVerse Esports",
-    description: "Enter the NovaVerse. India's premier esports ecosystem.",
+    description: "Enter the NovaVerse. Premier esports ecosystem.",
     type: "website",
     url: "https://novaverseesports.in",
   },
