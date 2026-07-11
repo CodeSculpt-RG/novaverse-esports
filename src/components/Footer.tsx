@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SOCIAL_LINKS, NAV_LINKS } from "@/lib/constants";
 import { Gamepad2, Megaphone } from "lucide-react";
-import { NovaVerseIcon } from "./brand/NovaVerseIcon";
+
 
 const InstagramIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -33,7 +33,7 @@ export function Footer() {
         <div className="grid gap-10 text-center md:grid-cols-[1.2fr_1fr_1.1fr] md:text-left">
           <div className="flex flex-col items-center md:items-start">
             <Link href="/" className="mb-4 flex items-center gap-3 transition-opacity hover:opacity-80">
-              <NovaVerseIcon className="w-8 h-8 md:w-10 md:h-10 text-[#9DFF3F]" />
+              <img src="/novaverse-logo.png" className="w-8 h-8 md:w-10 md:h-10" alt="NovaVerse" />
               <div className="flex flex-col items-start justify-center">
                 <div className="font-sans text-xl sm:text-2xl md:text-3xl font-black uppercase leading-none tracking-tight whitespace-nowrap flex items-center">
                   <span className="text-[#9DFF3F]">NOVA</span>
