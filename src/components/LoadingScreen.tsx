@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { NovaVerseIcon } from "./brand/NovaVerseIcon";
 
 export function LoadingScreen() {
   const [isVisible, setIsVisible] = useState(true);
@@ -30,7 +31,7 @@ export function LoadingScreen() {
       }`}
     >
       <div className="animate-pulse flex flex-col items-center justify-center">
-        <img src="/novaverse-logo.png" className="w-16 h-16 mx-auto mb-4 object-contain" alt="NovaVerse" />
+        <NovaVerseIcon className="w-16 h-16 mx-auto mb-4 text-[#9DFF3F]" />
         <div className="font-heading text-3xl sm:text-4xl font-black uppercase tracking-tight flex items-center justify-center whitespace-nowrap">
           <span className="text-[#9DFF3F]">NOVA</span>
           <span className="text-white">VERSE</span>
