@@ -29,7 +29,41 @@ const featureIcons = [
   <MonitorPlay key="monitor" size={28} />,
 ];
 
+const featuredServices = [
+  {
+    number: "01",
+    title: "CURATE IP'S",
+    description: "Build original esports properties, tournament formats, and content franchises designed for long-term community growth.",
+    bgImage: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800"
+  },
+  {
+    number: "02",
+    title: "BRAND ACTIVATION",
+    description: "Launch authentic gaming campaigns that connect brands with esports audiences through events, creators, and communities.",
+    bgImage: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800"
+  },
+  {
+    number: "03",
+    title: "WHITE LABEL PRODUCTION",
+    description: "Deliver professional esports tournaments, broadcasts, and operations under your own brand identity.",
+    bgImage: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800"
+  },
+  {
+    number: "04",
+    title: "MEDIA CONTENT PRODUCTION",
+    description: "Our creative team produces high-quality content that captures the excitement of competitive gaming to grow your audience.",
+    bgImage: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800"
+  },
+  {
+    number: "05",
+    title: "MEDIA RIGHTS",
+    description: "Navigate esports media rights with expert guidance to secure broadcasting partnerships and maximize revenue.",
+    bgImage: "https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=800"
+  }
+];
+
 export default function Home() {
+
   return (
     <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
       <Navbar />
@@ -77,23 +111,29 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={staggerContainer}
-            className="mx-auto mb-10 grid max-w-[1000px] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto w-full items-stretch"
           >
-            {SERVICES.slice(0, 3).map((service, index) => (
-              <motion.div key={service.title} variants={fadeUp}>
-                <ServicePreviewCard index={index + 1} title={service.title} description={"shortDescription" in service && service.shortDescription ? service.shortDescription : service.description} />
+            {featuredServices.slice(0, 3).map((service) => (
+              <motion.div 
+                key={service.title} 
+                variants={fadeUp} 
+                className="h-full flex flex-col"
+              >
+                <ServicePreviewCard 
+                  index={parseInt(service.number, 10)} 
+                  title={service.title} 
+                  description={service.description} 
+                />
               </motion.div>
             ))}
           </motion.div>
 
-          <div className="text-center">
-            <Link
-              href="/services"
-              className="inline-flex h-[44px] items-center justify-center rounded-full border border-[rgba(157,255,63,0.28)] bg-white/5 px-8 text-[12px] font-black uppercase tracking-[0.12em] text-white transition-colors hover:border-[#9DFF3F] hover:text-[#9DFF3F]"
-            >
-              Explore Services
-            </Link>
-          </div>
+          <Link
+            href="/services"
+            className="font-sans text-xs uppercase font-bold tracking-[0.2em] px-8 py-3 rounded-full border border-[#9DFF3F]/40 bg-transparent text-white hover:bg-[#9DFF3F] hover:text-black transition-all duration-300 mx-auto block w-fit mt-12"
+          >
+            EXPLORE ALL SERVICES
+          </Link>
         </div>
       </section>
 
