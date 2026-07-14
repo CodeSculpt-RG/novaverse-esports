@@ -158,7 +158,21 @@ export default function ContactPage() {
               {/* Brand Footer Card */}
               <div className="bg-[#111315] border border-white/10 rounded-xl p-5 flex flex-col items-start gap-2 mt-4">
                 <div className="flex items-center gap-3 mb-1">
-                  <img src="/novaverse-logo.png" className="w-6 h-6 object-contain" alt="NovaVerse" />
+                  <div 
+                    className="w-6 h-6 bg-[#9DFF3F]"
+                    style={{
+                      maskImage: 'url(/novaverse-logo.png)',
+                      maskSize: 'contain',
+                      maskRepeat: 'no-repeat',
+                      maskPosition: 'center',
+                      WebkitMaskImage: 'url(/novaverse-logo.png)',
+                      WebkitMaskSize: 'contain',
+                      WebkitMaskRepeat: 'no-repeat',
+                      WebkitMaskPosition: 'center',
+                    }}
+                    aria-label="NovaVerse"
+                    role="img"
+                  />
                   <span className="text-white font-bold text-lg tracking-tight uppercase">NOVAVERSE ESPORTS</span>
                 </div>
                 <p className="text-sm text-gray-400 leading-relaxed">

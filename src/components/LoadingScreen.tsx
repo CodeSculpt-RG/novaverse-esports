@@ -31,10 +31,24 @@ export function LoadingScreen() {
       }`}
     >
       <div className="animate-pulse flex flex-col items-center justify-center">
-        <img src="/novaverse-logo.png" className="w-16 h-16 mx-auto mb-4" alt="NovaVerse" />
+        <div 
+          className="w-16 h-16 mx-auto mb-4 bg-[#9DFF3F]"
+          style={{
+            maskImage: 'url(/novaverse-logo.png)',
+            maskSize: 'contain',
+            maskRepeat: 'no-repeat',
+            maskPosition: 'center',
+            WebkitMaskImage: 'url(/novaverse-logo.png)',
+            WebkitMaskSize: 'contain',
+            WebkitMaskRepeat: 'no-repeat',
+            WebkitMaskPosition: 'center',
+          }}
+          aria-label="NovaVerse"
+          role="img"
+        />
         <div className="font-heading text-3xl sm:text-4xl font-black uppercase tracking-tight flex items-center justify-center whitespace-nowrap">
-          <span className="text-[#9DFF3F]">NOVA</span>
-          <span className="text-white">VERSE</span>
+          <span className="text-white">NOVA</span>
+          <span className="text-[#9DFF3F]">VERSE</span>
         </div>
         <div className="text-center mt-2">
           <span className="text-xs text-gray-400 font-bold uppercase tracking-[0.4em] whitespace-nowrap">

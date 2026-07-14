@@ -9,8 +9,8 @@ export default function AdminLoginPage() {
           <div className="mb-8 text-center">
             <Link href="/" className="inline-block">
               <div className="text-2xl font-black uppercase tracking-[0.18em]">
-                <span className="text-[#9DFF3F]">NOVA</span>{" "}
-                <span className="text-white">VERSE</span>
+                <span className="text-white">NOVA</span>{" "}
+                <span className="text-[#9DFF3F]">VERSE</span>
               </div>
               <div className="mt-1 text-xs font-bold uppercase tracking-[0.35em] text-[#9DFF3F]">
                 Esports

@@ -28,7 +28,7 @@ export function Navbar() {
       }`}
     >
       <div className="container-base h-full">
-        <div className="grid h-[76px] grid-cols-[auto_1fr_auto] items-center gap-14">
+        <div className="flex justify-between h-[76px] items-center lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-14 w-full">
           
           <Logo />
 
@@ -70,11 +70,15 @@ export function Navbar() {
           {/* Mobile Hamburger */}
           <div className="flex justify-end lg:hidden">
             <button
-              className="text-white relative p-2 focus:outline-none"
+              className="text-white relative p-2 focus:outline-none transition-transform active:scale-95"
               onClick={() => setIsOpen(true)}
               aria-label="Open Menu"
             >
-              <Menu size={28} />
+              <svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="28" height="2.5" rx="1.25" fill="white"/>
+                <rect y="8.75" width="28" height="2.5" rx="1.25" fill="white"/>
+                <rect y="17.5" width="28" height="2.5" rx="1.25" fill="white"/>
+              </svg>
             </button>
           </div>
         </div>
