@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Mail, MessageCircle, Send } from "lucide-react";
+import { PageHero } from "@/components/ui/PageHero";
 
 const InstagramIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -31,7 +32,7 @@ export default function ContactPage() {
       } else {
         setStatus("error");
       }
-    } catch (err) {
+    } catch {
       setStatus("error");
     }
   };
@@ -40,29 +41,22 @@ export default function ContactPage() {
     <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-white font-sans min-h-screen flex flex-col">
       <Navbar />
 
-      <div className="flex-grow pt-32 pb-24">
-        {/* Page Header Section */}
-        <div className="flex flex-col items-center text-center mb-16 px-6">
-          <span className="text-[#9DFF3F] text-sm font-bold uppercase tracking-[0.2em]">GET IN TOUCH</span>
-          <h1 className="text-white text-4xl md:text-5xl font-bold mt-2">Contact Us</h1>
-          <p className="text-gray-400 text-base mt-4 max-w-lg mx-auto">
-            Have a question or want to work with us? We'd love to hear from you.
-          </p>
-        </div>
+      <PageHero eyebrow="Get in touch" title="Let’s build" accent="what’s next." description="Have an event, partnership or gaming idea in mind? Tell us where you want to go and we’ll help shape the route." />
+      <div className="flex-grow py-16 md:py-24">
 
         {/* Main Grid Layout */}
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 px-6">
+        <div className="container-base mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-[1.2fr_.8fr]">
           
           {/* Left Column: Form */}
-          <div>
-            <h2 className="text-white text-2xl font-bold mb-6">Send Us a Message</h2>
+          <div className="rounded-[28px] border border-white/10 bg-[#0b0f0d] p-6 shadow-[0_30px_90px_rgba(0,0,0,.25)] md:p-9">
+            <p className="mb-3 text-[9px] font-black uppercase tracking-[.25em] text-[#9DFF3F]">Project enquiry</p><h2 className="mb-8 font-heading text-3xl font-black uppercase tracking-[-.04em] text-white">Send a message</h2>
             {status === "success" ? (
               <div className="bg-[#111315] border border-[#9DFF3F]/30 rounded-xl p-8 flex flex-col items-center justify-center text-center mt-2">
                 <div className="w-16 h-16 bg-[#9DFF3F]/20 rounded-full flex items-center justify-center mb-4">
                   <svg className="w-8 h-8 text-[#9DFF3F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-2">Message Sent Successfully!</h3>
-                <p className="text-gray-400 mb-6">Thank you for reaching out. We'll get back to you shortly.</p>
+                <p className="text-gray-400 mb-6">Thank you for reaching out. We&apos;ll get back to you shortly.</p>
                 <button onClick={() => setStatus("idle")} className="bg-white/10 hover:bg-white/20 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
                   Send Another Message
                 </button>
@@ -76,7 +70,7 @@ export default function ContactPage() {
                     id="name" 
                     name="name" 
                     required 
-                    className="w-full bg-[#111315] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#9DFF3F] focus:ring-1 focus:ring-[#9DFF3F] transition-all" 
+                    className="w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-white placeholder:text-white/25 focus:border-[#9DFF3F]/60 focus:outline-none focus:ring-2 focus:ring-[#9DFF3F]/10 transition-all" 
                     placeholder="Your Name" 
                   />
                 </div>
@@ -87,7 +81,7 @@ export default function ContactPage() {
                     id="email" 
                     name="email" 
                     required 
-                    className="w-full bg-[#111315] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#9DFF3F] focus:ring-1 focus:ring-[#9DFF3F] transition-all" 
+                    className="w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-white placeholder:text-white/25 focus:border-[#9DFF3F]/60 focus:outline-none focus:ring-2 focus:ring-[#9DFF3F]/10 transition-all" 
                     placeholder="your@email.com" 
                   />
                 </div>
@@ -98,14 +92,14 @@ export default function ContactPage() {
                     name="message" 
                     required 
                     rows={5} 
-                    className="w-full bg-[#111315] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#9DFF3F] focus:ring-1 focus:ring-[#9DFF3F] transition-all resize-none" 
+                    className="w-full resize-none rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-white placeholder:text-white/25 focus:border-[#9DFF3F]/60 focus:outline-none focus:ring-2 focus:ring-[#9DFF3F]/10 transition-all" 
                     placeholder="How can we help?"
                   ></textarea>
                 </div>
                 <button 
                   type="submit" 
                   disabled={status === "submitting"}
-                  className="w-full bg-[#9DFF3F] text-black font-bold rounded-lg py-3 flex items-center justify-center gap-2 hover:bg-[#8AE537] transition-colors mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#9DFF3F] py-3.5 text-[11px] font-black uppercase tracking-[.16em] text-black transition-all hover:shadow-[0_14px_36px_rgba(157,255,63,.18)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span>{status === "submitting" ? "Sending..." : "Send Message"}</span>
                   {status !== "submitting" && <Send size={18} />}
@@ -118,12 +112,12 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Contact Information Cards */}
-          <div>
-            <h2 className="text-white text-2xl font-bold mb-6">Contact Information</h2>
+          <div className="rounded-[28px] border border-white/10 bg-[#080b09] p-6 md:p-9">
+            <p className="mb-3 text-[9px] font-black uppercase tracking-[.25em] text-[#9DFF3F]">Direct channels</p><h2 className="mb-8 font-heading text-3xl font-black uppercase tracking-[-.04em] text-white">Contact information</h2>
             <div className="flex flex-col gap-4">
               
               {/* Email Card */}
-              <div className="bg-[#111315] border border-white/10 rounded-xl p-5 flex items-center gap-4">
+              <div className="group flex items-center gap-4 rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition-colors hover:border-[#9DFF3F]/25">
                 <div className="bg-[#9DFF3F]/10 rounded-lg p-3 flex-shrink-0">
                   <Mail className="text-[#9DFF3F] w-6 h-6" />
                 </div>
@@ -134,7 +128,7 @@ export default function ContactPage() {
               </div>
 
               {/* WhatsApp Card */}
-              <div className="bg-[#111315] border border-white/10 rounded-xl p-5 flex items-center gap-4">
+              <div className="group flex items-center gap-4 rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition-colors hover:border-[#9DFF3F]/25">
                 <div className="bg-[#9DFF3F]/10 rounded-lg p-3 flex-shrink-0">
                   <MessageCircle className="text-[#9DFF3F] w-6 h-6" />
                 </div>
@@ -145,7 +139,7 @@ export default function ContactPage() {
               </div>
 
               {/* Instagram Card */}
-              <div className="bg-[#111315] border border-white/10 rounded-xl p-5 flex items-center gap-4">
+              <div className="group flex items-center gap-4 rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition-colors hover:border-[#9DFF3F]/25">
                 <div className="bg-[#9DFF3F]/10 rounded-lg p-3 flex-shrink-0 flex items-center justify-center w-12 h-12">
                   <InstagramIcon className="text-[#9DFF3F] w-6 h-6" />
                 </div>
@@ -156,7 +150,7 @@ export default function ContactPage() {
               </div>
 
               {/* Brand Footer Card */}
-              <div className="bg-[#111315] border border-white/10 rounded-xl p-5 flex flex-col items-start gap-2 mt-4">
+              <div className="mt-4 flex flex-col items-start gap-2 rounded-2xl border border-white/[.08] bg-white/[.025] p-5">
                 <div className="flex items-center gap-3 mb-1">
                   <div 
                     className="w-6 h-6 bg-[#9DFF3F]"

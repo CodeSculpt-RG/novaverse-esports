@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CORE_VALUES, TEAM_MEMBERS } from "@/lib/constants";
 import { motion } from "framer-motion";
+import { PageHero } from "@/components/ui/PageHero";
 
 export default function AboutPage() {
   const fadeUp = {
@@ -24,25 +25,16 @@ export default function AboutPage() {
     <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-white">
       <Navbar />
 
-      <section className="relative pt-[160px] pb-[80px] border-b border-[rgba(157,255,63,0.10)] bg-black/40">
-        <div className="container-base max-w-[900px] mx-auto text-center">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-heading font-black uppercase tracking-wider mb-6 text-white">
-            About NovaVerse
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-lg md:text-xl text-[rgba(255,255,255,0.72)] font-light leading-relaxed">
-            Building India&apos;s most comprehensive and inclusive esports ecosystem.
-          </motion.p>
-        </div>
-      </section>
+      <PageHero eyebrow="About NovaVerse" title="Built beyond" accent="the scoreboard." description="Building India’s most comprehensive and inclusive esports ecosystem—for players, teams, creators and brands." />
 
       <section className="section-padding">
         <div className="container-base">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-[720px] mx-auto text-center mb-[72px]">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mx-auto mb-[72px] max-w-[860px] text-left md:grid md:grid-cols-[220px_1fr] md:gap-16">
             <span className="text-[#9DFF3F] font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs mb-[16px] block">Who We Are</span>
-            <h2 className="text-3xl md:text-5xl font-heading font-black uppercase mb-[24px] text-white">Premier Ecosystem</h2>
+            <div><h2 className="mb-[24px] font-heading text-3xl font-black uppercase leading-none tracking-[-.04em] text-white md:text-5xl">Premier Ecosystem</h2>
             <p className="text-base md:text-lg text-[rgba(255,255,255,0.72)] font-light leading-relaxed">
               Empowering players, teams, and creators to compete, grow, and thrive at every level.
-            </p>
+            </p></div>
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-4 gap-[24px] max-w-[1000px] mx-auto mb-[120px] py-[40px] border-y border-[rgba(255,255,255,0.05)]">
@@ -52,7 +44,7 @@ export default function AboutPage() {
               { value: "Rs. 3L+", label: "Prize Pool" },
               { value: "6+ Mos", label: "Excellence" }
             ].map((stat, i) => (
-              <motion.div key={i} variants={fadeUp} className="text-center">
+              <motion.div key={i} variants={fadeUp} className="border-l border-white/10 pl-5 text-left">
                 <h3 className="text-3xl md:text-5xl font-heading font-black text-white mb-[8px]">{stat.value}</h3>
                 <p className="text-[#FFFFFF]/60 font-bold uppercase tracking-[0.1em] text-[10px] md:text-xs">{stat.label}</p>
               </motion.div>
@@ -60,13 +52,13 @@ export default function AboutPage() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[40px] md:gap-[80px] max-w-[1000px] mx-auto mb-[120px]">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#9DFF3F] pt-[32px]">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="rounded-[24px] border border-[#9DFF3F]/25 bg-[#9DFF3F]/[.04] p-7 md:p-9">
               <h3 className="text-[#9DFF3F] font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Mission</h3>
               <p className="text-white/90 text-lg md:text-xl font-sans normal-case tracking-normal leading-relaxed font-light">
                 To build the most comprehensive and inclusive esports ecosystem where every player has a genuine opportunity to compete, improve, and succeed.
               </p>
             </motion.div>
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-t-2 border-[#FFFFFF]/20 pt-[32px]">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="rounded-[24px] border border-white/10 bg-white/[.025] p-7 md:p-9">
               <h3 className="text-[#FFFFFF]/60 font-bold uppercase tracking-[0.2em] text-sm mb-[24px]">Vision</h3>
               <p className="text-white/90 text-lg md:text-xl font-sans normal-case tracking-normal leading-relaxed font-light">
                 To build the strongest esports ecosystem by producing elite players, professional tournaments, and sustainable industry growth.
@@ -78,7 +70,7 @@ export default function AboutPage() {
             <motion.h3 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-2xl md:text-4xl font-heading font-black text-white uppercase tracking-wider mb-[40px] border-b border-[rgba(255,255,255,0.1)] pb-[24px]">What We Stand For</motion.h3>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-[64px] gap-x-[48px]">
               {CORE_VALUES.map((value, idx) => (
-                <motion.div key={idx} variants={fadeUp} className="group">
+                <motion.div key={idx} variants={fadeUp} className="group rounded-[22px] border border-white/[.08] bg-white/[.02] p-6 transition-colors hover:border-[#9DFF3F]/25">
                   <div className="text-[#9DFF3F] font-heading font-black text-4xl mb-[16px] opacity-40 group-hover:opacity-100 transition-opacity">0{idx + 1}</div>
                   <h4 className="text-xl font-heading font-black text-white uppercase tracking-wider mb-[16px]">{value.title}</h4>
                   <p className="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed">{value.desc}</p>

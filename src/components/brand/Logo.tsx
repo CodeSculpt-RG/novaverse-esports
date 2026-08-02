@@ -7,10 +7,10 @@ export function Logo({ onClick }: { onClick?: () => void }) {
     <Link 
       href="/" 
       onClick={onClick}
-      className="flex items-center gap-3 transition-opacity hover:opacity-80 w-max"
+      className="group flex w-max items-center gap-3 transition-opacity hover:opacity-90"
     >
       <div 
-        className="w-8 h-8 md:w-10 md:h-10 bg-[#9DFF3F]"
+        className="h-8 w-8 bg-[#9DFF3F] drop-shadow-[0_0_14px_rgba(157,255,63,.18)] transition-transform duration-300 group-hover:scale-105 md:h-9 md:w-9"
         style={{
           maskImage: 'url(/novaverse-logo.png)',
           maskSize: 'contain',
@@ -25,11 +25,11 @@ export function Logo({ onClick }: { onClick?: () => void }) {
         role="img"
       />
       <div className="flex flex-col items-start justify-center">
-        <div className="font-sans text-xl sm:text-2xl md:text-3xl font-black uppercase leading-none tracking-tight whitespace-nowrap flex items-center">
+        <div className="flex items-center whitespace-nowrap font-sans text-[19px] font-black uppercase leading-none tracking-[-.035em] sm:text-[21px] md:text-[22px]">
           <span className="text-white">NOVA</span>
           <span className="text-[#9DFF3F]">VERSE</span>
         </div>
-        <span className="text-[9px] sm:text-[10px] md:text-xs text-gray-400 font-bold uppercase tracking-[0.3em] mt-0.5 whitespace-nowrap">
+        <span className="mt-1 whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.32em] text-white/45 sm:text-[9px]">
           ESPORTS
         </span>
       </div>

@@ -4,6 +4,8 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { SOCIAL_LINKS } from "@/lib/constants";
 import { getBlogs } from "@/lib/data/content";
+import { PageHero } from "@/components/ui/PageHero";
+import { BlogMagazine } from "@/components/blog/BlogMagazine";
 
 export const metadata: Metadata = {
   title: "Blogs | NovaVerse Esports",
@@ -16,19 +18,15 @@ export default async function BlogsPage() {
   return (
     <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
       <Navbar />
-      <section className="relative border-b border-[rgba(157,255,63,0.10)] bg-black/40 pt-[160px] pb-[80px]">
-        <div className="container-base mx-auto max-w-[900px] text-center">
-          <h1 className="mb-6 font-heading text-4xl font-black uppercase tracking-wider text-white md:text-6xl">Editorial & News</h1>
-          <p className="text-lg font-light leading-relaxed text-white/72 md:text-xl">Insights, updates, and stories from the forefront of Indian esports.</p>
-        </div>
-      </section>
-      <section className="section-padding">
+      <PageHero eyebrow="NovaVerse editorial" title="Stories from" accent="inside the game." description="Insights, updates and perspectives from the forefront of Indian esports." />
+      <BlogMagazine />
+      <section className="hidden section-padding">
         <div className="container-base">
           {blogs.length === 0 ? (
-            <div className="mx-auto max-w-[760px] text-center">
-              <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#9DFF3F] md:text-xs">The NovaVerse Blog</p>
-              <h2 className="font-heading text-3xl font-black uppercase text-white md:text-5xl">Coming Soon</h2>
-              <p className="mx-auto mt-6 max-w-[600px] text-base leading-relaxed text-white/72">Our editorial team is preparing high-quality coverage. In the meantime, catch visual stories and match highlights on YouTube.</p>
+            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-white/10 bg-[#0b0f0d] px-7 py-16 text-center md:py-24">
+              <div className="pointer-events-none absolute inset-0 cyber-grid opacity-20"/><p className="relative mb-4 text-[9px] font-black uppercase tracking-[.3em] text-[#9DFF3F]">Editorial desk · In production</p>
+              <h2 className="relative font-heading text-[clamp(2.5rem,7vw,5rem)] font-black uppercase leading-[.9] tracking-[-.055em]">The first stories<br/>are being written.</h2>
+              <p className="relative mx-auto mt-6 max-w-[560px] text-sm leading-6 text-white/52">Until the journal opens, catch visual stories and tournament highlights on YouTube.</p>
               <a href={SOCIAL_LINKS.YOUTUBE} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex h-12 items-center rounded-full border border-[rgba(157,255,63,0.28)] px-8 text-[12px] font-black uppercase tracking-[0.12em] text-white transition-colors hover:text-[#9DFF3F]">
                 Watch Updates on YouTube
               </a>

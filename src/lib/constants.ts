@@ -24,7 +24,9 @@ export const EVENTS = [
     prizePool: "Rs. 10,000",
     slots: "250",
     date: "February 2025",
-    type: "Online"
+    type: "Online",
+    image: "/images/events/legends-arena.png",
+    imageAlt: "Professional mobile esports teams competing at the NovaVerse Legends Arena"
   },
   {
     title: "Cricket Elite Ultimate Cup",
@@ -33,7 +35,9 @@ export const EVENTS = [
     prizePool: "Rs. 5,000",
     slots: "20",
     date: "May 2025",
-    type: "Online"
+    type: "Online",
+    image: "/images/events/cricket-elite.png",
+    imageAlt: "A mobile cricket esports player competing in a digital stadium"
   },
   {
     title: "NovaVerse Weekly Wars",
@@ -42,7 +46,9 @@ export const EVENTS = [
     prizePool: "Rs. 5,000",
     slots: "120",
     date: "October 2025",
-    type: "Online"
+    type: "Online",
+    image: "/images/events/weekly-wars.png",
+    imageAlt: "Mobile esports squads competing in the NovaVerse Weekly Wars"
   },
   {
     title: "BGMI WOW Championship",

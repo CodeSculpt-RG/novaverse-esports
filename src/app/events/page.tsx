@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
+import { EventsExperience } from "@/components/events/EventsExperience";
 
 // Note: metadata export is not allowed in a "use client" component.
 // But we'll leave the title/description off or export it in a separate layout if needed.
@@ -99,6 +100,10 @@ export const EVENTS_DATA = [
 ];
 
 export default function EventsPage() {
+  return <EventsExperience />;
+}
+
+function LegacyEventsPage() {
   const upcoming = EVENTS_DATA.filter((event) => event.status !== "Completed" && event.status !== "Cancelled");
   const past = EVENTS_DATA.filter((event) => event.status === "Completed" || event.status === "Cancelled");
 
@@ -230,4 +235,3 @@ function EventGrid({ events }: { events: typeof EVENTS_DATA }) {
     </motion.div>
   );
 }
-

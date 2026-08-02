@@ -2,6 +2,7 @@ import "server-only";
 import { EVENTS, SERVICES, TEAM_MEMBERS, SOCIAL_LINKS, BLOGS_FALLBACK } from "@/lib/constants";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { EDITORIAL_STORIES } from "@/lib/editorial";
 
 export async function getEvents({ publishedOnly = false, featuredOnly = false, take, useAdmin = false }: { publishedOnly?: boolean; featuredOnly?: boolean; take?: number; useAdmin?: boolean } = {}) {
   try {
@@ -51,14 +52,7 @@ export async function getBlogs({ publishedOnly = false, featuredOnly = false, ta
     const { data, error } = await query;
     if (error) throw error;
     
-    if (!data || data.length === 0) {
-      let fallback = BLOGS_FALLBACK;
-      if (featuredOnly) fallback = fallback.filter(b => b.isFeatured);
-      if (publishedOnly) fallback = fallback.filter(b => b.isPublished);
-      return fallback.slice(0, take);
-    }
-
-    return data.map(blog => ({
+    const databaseBlogs = (data || []).map(blog => ({
       ...blog,
       coverImageUrl: blog.cover_image_url,
       isFeatured: blog.is_featured,
@@ -67,8 +61,12 @@ export async function getBlogs({ publishedOnly = false, featuredOnly = false, ta
       createdAt: new Date(blog.created_at),
       updatedAt: new Date(blog.updated_at),
     }));
+    let combined = [...databaseBlogs, ...EDITORIAL_STORIES].filter((blog, index, list) => list.findIndex(item => item.slug === blog.slug) === index);
+    if (featuredOnly) combined = combined.filter(blog => blog.isFeatured);
+    if (publishedOnly) combined = combined.filter(blog => blog.isPublished);
+    return combined.slice(0, take);
   } catch {
-    let fallback = BLOGS_FALLBACK;
+    let fallback = [...BLOGS_FALLBACK, ...EDITORIAL_STORIES];
     if (featuredOnly) fallback = fallback.filter(b => b.isFeatured);
     if (publishedOnly) fallback = fallback.filter(b => b.isPublished);
     return fallback.slice(0, take);
@@ -81,7 +79,7 @@ export async function getBlogBySlug(slug: string) {
     const { data, error } = await supabase.from("blogs").select("*").eq("slug", slug).eq("is_published", true).single();
     
     if (error || !data) {
-      const fallback = BLOGS_FALLBACK.find(b => b.slug === slug && b.isPublished);
+      const fallback = [...BLOGS_FALLBACK, ...EDITORIAL_STORIES].find(b => b.slug === slug && b.isPublished);
       return fallback || null;
     }
     
@@ -95,7 +93,7 @@ export async function getBlogBySlug(slug: string) {
       updatedAt: new Date(data.updated_at),
     };
   } catch {
-    const fallback = BLOGS_FALLBACK.find(b => b.slug === slug && b.isPublished);
+    const fallback = [...BLOGS_FALLBACK, ...EDITORIAL_STORIES].find(b => b.slug === slug && b.isPublished);
     return fallback || null;
   }
 }
