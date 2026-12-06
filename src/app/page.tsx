@@ -1,7 +1,7 @@
-"use client";
-
+import { PageStructuredData } from "@/components/SeoStructuredData";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { Megaphone, MonitorPlay, Trophy } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -10,10 +10,8 @@ import { BrandPartnershipBanner } from "@/components/home/BrandPartnershipBanner
 import { EventPreviewCard } from "@/components/home/EventPreviewCard";
 import { Hero } from "@/components/home/Hero";
 import { SectionHeader } from "@/components/home/SectionHeader";
-import { ServicePreviewCard } from "@/components/home/ServicePreviewCard";
 import { StatStrip } from "@/components/home/StatStrip";
 import { EVENTS, HOME_FEATURES } from "@/lib/constants";
-import { SERVICES as SERVICE_CARDS } from "@/lib/services";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -31,10 +29,13 @@ const featureIcons = [
   <MonitorPlay key="monitor" size={28} />,
 ];
 
+export const metadata = pageMetadata("/");
+
 export default function Home() {
 
   return (
     <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
+      <PageStructuredData path="/" />
       <Navbar />
       <Hero />
       <StatStrip />
@@ -45,7 +46,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="Built For Next Esports Universe"
             title="Next-Generation Esports Ecosystem"
-            description="NovaVerse helps players, creators, communities, and brands build meaningful presence in competitive gaming through tournaments, production, content, and partnerships."
+            description={<>NovaVerse helps players, creators, communities, and brands build a presence in competitive gaming through tournaments, <Link href="/services" className="underline underline-offset-4">esports production</Link>, content, and partnerships.</>}
           />
 
           <motion.div
@@ -72,43 +73,6 @@ export default function Home() {
               </motion.article>
             ))}
           </motion.div>
-        </div>
-      </section>
-
-      <section className="hidden section-padding border-y border-[rgba(157,255,63,0.10)] bg-[#0B0F0D]">
-        <div className="container-base">
-          <SectionHeader title="Featured Services" />
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto w-full items-stretch"
-          >
-            {SERVICE_CARDS.slice(0, 3).map((service) => (
-              <motion.div 
-                key={service.title} 
-                variants={fadeUp} 
-                className="h-full flex flex-col"
-              >
-                <ServicePreviewCard 
-                  index={parseInt(service.number, 10)} 
-                  title={service.title} 
-                  description={service.description} 
-                  image={service.image}
-                  alt={service.alt}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <Link
-            href="/services"
-            className="font-sans text-xs uppercase font-bold tracking-[0.2em] px-8 py-3 rounded-full border border-[#9DFF3F]/40 bg-transparent text-white hover:bg-[#9DFF3F] hover:text-black transition-all duration-300 mx-auto block w-fit mt-12"
-          >
-            EXPLORE ALL SERVICES
-          </Link>
         </div>
       </section>
 

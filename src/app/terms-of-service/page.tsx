@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
+import { PageStructuredData } from "@/components/SeoStructuredData";
+import { pageMetadata } from "@/lib/seo";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | NovaVerse Esports",
-  description: "Terms for using NovaVerse Esports platforms, events, content, and community experiences.",
-};
+export const metadata = pageMetadata("/terms-of-service");
 
 const sections = [
   {
@@ -29,6 +27,7 @@ const sections = [
 export default function TermsOfServicePage() {
   return (
     <main className="min-h-screen bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-black">
+      <PageStructuredData path="/terms-of-service" />
       <Navbar />
       <section className="border-b border-[rgba(157,255,63,0.12)] bg-[#0B0F0D] pt-[150px] pb-16">
         <div className="container-base max-w-[900px] text-center">

@@ -39,6 +39,7 @@ export function Navbar() {
 
   return (
     <nav
+      aria-label="Primary navigation"
       className={`fixed top-0 z-50 h-[82px] w-full border-b transition-all duration-500 ${
         scrolled ? "glass-nav shadow-[0_16px_50px_rgba(0,0,0,.22)]" : "border-white/[.06] bg-[linear-gradient(180deg,rgba(5,8,6,.88),rgba(5,8,6,.44))]"
       }`}
@@ -56,6 +57,7 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={`group relative py-3 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors ${
                     isActive ? "text-[#9DFF3F]" : "text-[rgba(255,255,255,0.72)] hover:text-white"
                   }`}

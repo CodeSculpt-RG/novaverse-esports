@@ -5,8 +5,8 @@ import React, { useState, useEffect } from "react";
 
 export function LoadingScreen() {
   const [isVisible, setIsVisible] = useState(true);
-
   useEffect(() => {
+    if (!isVisible) return;
     // Prevent scrolling while loading
     if (isVisible) {
       document.body.style.overflow = "hidden";
@@ -26,7 +26,8 @@ export function LoadingScreen() {
 
   return (
     <div 
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050806] transition-opacity duration-1000 ease-in-out ${
+      aria-hidden="true"
+      className={`site-loading-screen fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050806] transition-opacity duration-1000 ease-in-out ${
         isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
     >

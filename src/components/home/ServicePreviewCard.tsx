@@ -15,7 +15,7 @@ export function ServicePreviewCard({ index, title, description, image, alt }: { 
         </div>
         <h3 className="max-w-[18ch] font-heading text-[clamp(1.45rem,2.5vw,2rem)] font-black uppercase leading-[1.02] tracking-[-.02em] text-white">{title}</h3>
         <p className="mt-3 max-w-[38ch] text-sm leading-6 text-white/66">{description}</p>
-        <Link href="/contact" aria-label={`Discuss ${title}`} className="mt-5 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[.16em] text-white transition-colors hover:text-[#9DFF3F]">
+        <Link href="/contact" aria-label={`Discuss ${title}`} data-analytics-event="service_inquiry_click" className="mt-5 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[.16em] text-white transition-colors hover:text-[#9DFF3F]">
           Discuss project <span aria-hidden="true" className="text-[#9DFF3F] transition-transform group-hover:translate-x-1">↗</span>
         </Link>
       </div>

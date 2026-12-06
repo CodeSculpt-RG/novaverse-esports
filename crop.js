@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- This standalone script runs as CommonJS. */
 const Jimp = require("jimp");
 const path = require("path");
 

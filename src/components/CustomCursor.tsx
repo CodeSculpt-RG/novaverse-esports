@@ -18,7 +18,7 @@ export function CustomCursor() {
       return;
     }
 
-    setIsVisible(true);
+    const showCursor = () => setIsVisible(true);
 
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
@@ -26,8 +26,10 @@ export function CustomCursor() {
     };
 
     window.addEventListener("mousemove", moveCursor);
+    window.addEventListener("mousemove", showCursor, { once: true });
     return () => {
       window.removeEventListener("mousemove", moveCursor);
+      window.removeEventListener("mousemove", showCursor);
     };
   }, [cursorX, cursorY]);
 

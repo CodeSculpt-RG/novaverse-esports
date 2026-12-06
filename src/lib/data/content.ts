@@ -3,6 +3,7 @@ import { EVENTS, SERVICES, TEAM_MEMBERS, SOCIAL_LINKS, BLOGS_FALLBACK } from "@/
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { EDITORIAL_STORIES } from "@/lib/editorial";
+import { isArticleIndexable } from "@/lib/seo";
 
 export async function getEvents({ publishedOnly = false, featuredOnly = false, take, useAdmin = false }: { publishedOnly?: boolean; featuredOnly?: boolean; take?: number; useAdmin?: boolean } = {}) {
   try {
@@ -63,12 +64,12 @@ export async function getBlogs({ publishedOnly = false, featuredOnly = false, ta
     }));
     let combined = [...databaseBlogs, ...EDITORIAL_STORIES].filter((blog, index, list) => list.findIndex(item => item.slug === blog.slug) === index);
     if (featuredOnly) combined = combined.filter(blog => blog.isFeatured);
-    if (publishedOnly) combined = combined.filter(blog => blog.isPublished);
+    if (publishedOnly) combined = combined.filter(blog => blog.isPublished && isArticleIndexable(blog.content));
     return combined.slice(0, take);
   } catch {
     let fallback = [...BLOGS_FALLBACK, ...EDITORIAL_STORIES];
     if (featuredOnly) fallback = fallback.filter(b => b.isFeatured);
-    if (publishedOnly) fallback = fallback.filter(b => b.isPublished);
+    if (publishedOnly) fallback = fallback.filter(b => b.isPublished && isArticleIndexable(b.content));
     return fallback.slice(0, take);
   }
 }

@@ -1,11 +1,15 @@
-import { SignOutButton } from "@clerk/nextjs";
+import { privateMetadata } from "@/lib/seo";
+import { ClerkProvider, SignOutButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { Home } from "lucide-react";
 
-export default function UnauthorizedPage({ searchParams }: { searchParams: { email?: string } }) {
-  const email = searchParams.email ?? "unknown";
+export const metadata = privateMetadata;
+
+export default async function UnauthorizedPage({ searchParams }: { searchParams: Promise<{ email?: string }> }) {
+  const email = (await searchParams).email ?? "unknown";
 
   return (
+    <ClerkProvider signInUrl="/admin/login">
     <main className="min-h-screen bg-[#050806] text-white">
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-6 text-center">
         <div className="mb-8 rounded-full bg-red-500/10 p-4">
@@ -42,5 +46,6 @@ export default function UnauthorizedPage({ searchParams }: { searchParams: { ema
         </div>
       </div>
     </main>
+    </ClerkProvider>
   );
 }

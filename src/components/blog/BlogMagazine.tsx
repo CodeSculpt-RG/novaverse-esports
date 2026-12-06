@@ -1,13 +1,14 @@
-import Link from "next/link";
 import { getBlogs } from "@/lib/data/content";
 import { BlogGrid } from "@/components/blog/BlogGrid";
-type Blog={id:string;slug:string;title:string;category?:string|null;excerpt?:string|null;coverImageUrl?:string|null};
 
-export async function BlogMagazine(){const blogs=await getBlogs({publishedOnly:true});return <BlogGrid blogs={blogs.map(blog=>({id:String(blog.id),slug:blog.slug,title:blog.title,category:blog.category??"NovaVerse",excerpt:blog.excerpt??"",coverImageUrl:blog.coverImageUrl??"/images/services/curated-ip.png"}))}/>;return <section className="section-padding"><div className="container-base">
-  <div className="mb-10 flex gap-2 overflow-x-auto pb-2">{["Top stories","EWC 2026","BGMI / PUBG","VALORANT","Tekken 8","EA SPORTS FC","Indian teams"].map((x,i)=><span key={x} className={`shrink-0 rounded-full border px-4 py-2 text-[9px] font-black uppercase tracking-[.16em] ${i===0?"border-[#9DFF3F] bg-[#9DFF3F] text-black":"border-white/10 bg-white/[.025] text-white/50"}`}>{x}</span>)}</div>
-  <div className="grid gap-5 lg:grid-cols-[1.35fr_.65fr]">{blogs.slice(0,1).map(blog=><Link key={blog.id} href={`/blogs/${blog.slug}`} className="group relative flex min-h-[560px] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,.35)] hover:border-[#9DFF3F]/35"><Artwork url={blog.coverImageUrl}/><div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_10%,rgba(3,6,4,.45)_50%,rgba(3,6,4,.98))]"/><div className="relative z-10 mt-auto p-7 md:p-10"><div className="mb-4 flex gap-3"><span className="rounded-full bg-[#9DFF3F] px-3 py-1.5 text-[8px] font-black uppercase tracking-[.18em] text-black">Cover story</span><span className="text-[9px] uppercase tracking-[.15em] text-white/40">{blog.category}</span></div><h2 className="max-w-[20ch] font-heading text-[clamp(2.1rem,5vw,4rem)] font-black uppercase leading-[.93] tracking-[-.05em]">{blog.title}</h2><p className="mt-5 max-w-[680px] text-sm leading-6 text-white/58">{blog.excerpt}</p><span className="mt-6 inline-flex text-[9px] font-black uppercase tracking-[.2em] text-[#9DFF3F]">Read the story ↗</span></div></Link>)}<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">{blogs.slice(1,3).map(blog=><Card key={blog.id} blog={blog} compact/>)}</div></div>
-  <div className="my-12 flex items-end justify-between border-b border-white/10 pb-6"><div><p className="mb-2 text-[9px] font-black uppercase tracking-[.25em] text-[#9DFF3F]">Across the ecosystem</p><h2 className="font-heading text-3xl font-black uppercase tracking-[-.04em] md:text-5xl">More stories</h2></div><span className="hidden text-[9px] uppercase tracking-[.18em] text-white/30 md:block">Games · Teams · Culture</span></div>
-  <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{blogs.slice(3).map(blog=><Card key={blog.id} blog={blog}/>)}</div>
-</div></section>}
-function Artwork({url}:{url?:string|null}){return url?<div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.04]" style={{backgroundImage:`url(${url})`}}/>:<div className="absolute inset-0 cyber-grid opacity-30"/>}
-function Card({blog,compact=false}:{blog:Blog;compact?:boolean}){return <Link href={`/blogs/${blog.slug}`} className={`group relative flex overflow-hidden rounded-[24px] border border-white/10 bg-[#0b0f0d] transition-all duration-500 hover:-translate-y-1 hover:border-[#9DFF3F]/35 ${compact?"min-h-[270px]":"min-h-[390px]"}`}><Artwork url={blog.coverImageUrl}/><div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,6,4,.04),rgba(3,6,4,.97))]"/><div className="relative z-10 mt-auto p-6"><p className="mb-3 text-[9px] font-black uppercase tracking-[.2em] text-[#9DFF3F]">{blog.category}</p><h3 className="font-heading text-xl font-black uppercase leading-[1.02] tracking-[-.03em]">{blog.title}</h3><p className="mt-3 line-clamp-2 text-xs leading-5 text-white/50">{blog.excerpt}</p><span className="mt-4 block text-[8px] font-black uppercase tracking-[.18em] text-[#9DFF3F]/70">Read story ↗</span></div></Link>}
+export async function BlogMagazine() {
+  const blogs = await getBlogs({ publishedOnly: true });
+  return <BlogGrid blogs={blogs.map((blog) => ({
+    id: String(blog.id),
+    slug: blog.slug,
+    title: blog.title,
+    category: blog.category ?? "NovaVerse",
+    excerpt: blog.excerpt ?? "",
+    coverImageUrl: blog.coverImageUrl ?? "/images/services/curated-ip.png",
+  }))} />;
+}

@@ -1,0 +1,31 @@
+name: SEO regression checks
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Check server-rendered SEO
+        run: |
+          npm run start -- --hostname 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:3000/robots.txt >/dev/null; then
+              npm run seo:check
+              exit $?
+            fi
+            sleep 1
+          done
+          exit 1

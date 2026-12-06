@@ -1,11 +1,13 @@
-"use client";
-
+import { PageStructuredData } from "@/components/SeoStructuredData";
+import { pageMetadata } from "@/lib/seo";
 import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CORE_VALUES, TEAM_MEMBERS } from "@/lib/constants";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { PageHero } from "@/components/ui/PageHero";
+
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   const fadeUp = {
@@ -23,9 +25,10 @@ export default function AboutPage() {
 
   return (
     <main className="flex-grow bg-[#050806] text-white selection:bg-[#9DFF3F] selection:text-white">
+      <PageStructuredData path="/about" type="AboutPage" />
       <Navbar />
 
-      <PageHero eyebrow="About NovaVerse" title="Built beyond" accent="the scoreboard." description="Building India’s most comprehensive and inclusive esports ecosystem—for players, teams, creators and brands." />
+      <PageHero eyebrow="About NovaVerse" title="Built beyond" accent="the scoreboard." description="Building an inclusive esports ecosystem in India for players, teams, creators and brands." />
 
       <section className="section-padding">
         <div className="container-base">

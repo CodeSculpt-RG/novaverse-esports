@@ -131,3 +131,19 @@ body {
 .animate-marquee {
   animation: marquee 30s linear infinite;
 }
+
+.hero-enter {
+  animation-name: hero-enter;
+  animation-duration: 620ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter { animation: none; }
+}

@@ -1,0 +1,16 @@
+# NovaVerse Esports keyword map
+
+Public search sampled on 6 December 2026. Branded results included NovaVerse pages. Commercial discovery showed operators such as Skyesports and The Esports Club presenting production, broadcast, tournament operations and creator marketing together. That mix supports a commercial services page and a distinct tournament discovery page. The results give qualitative evidence of competing providers and content expectations. Search volume, difficulty scores, geo-specific rank and first-party query demand are unavailable without authorized data. [Skyesports](https://skyesports.in/) · [The Esports Club](https://in.linkedin.com/company/theesportsclub)
+
+| Primary intent and keyword | Secondary terms | Target | Existing content and next improvement | Status |
+|---|---|---|---|---|
+| Navigational · NovaVerse Esports | Nova Verse Esports, NovaVerse Esports India, NovaVerse Esports official website | `/` | The site explains tournaments, brand work and community. The hero and metadata now use the full brand and India context. | COMPLETE in source |
+| Commercial · esports event management company India | esports production company India, esports broadcast production, white-label tournament production, esports brand activation | `/services` | Five capabilities are visible. Add verified delivery details, outputs, constraints and a referenced case study when approved. | PARTIAL |
+| Participation · esports tournaments in India | gaming tournaments India, upcoming esports events, NovaVerse tournaments | `/events` | There is a past-event archive and an upcoming-events prompt. Publish confirmed dates, formats, registration links and organizer roles when supplied. | PARTIAL |
+| Commercial · esports partnerships India | gaming brand partnerships, gaming sponsorships, branded tournament integrations | `/partners` | Clear partnership invitation and capabilities. Add confirmed partner references, subject to consent and attribution. | PARTIAL |
+| Informational · Indian esports news and insights | esports industry in India, Indian competitive gaming, esports communities | `/blogs` | The editorial hub has game and topic filters. Keep evergreen explainers distinct from dated reporting. | PARTIAL |
+| Informational · esports player welfare India | player support, player well-being, competitive gaming welfare | Approved editorial article under `/blogs/` | Existing fallback is marked sample. Publish an independently sourced explainer or a jointly approved account of the partnership. | OWNER_ACTION_REQUIRED |
+| Navigational · about NovaVerse Esports | NovaVerse Esports team, NovaVerse Esports vision | `/about` | Team and mission are displayed. Verify current roles and approved bios periodically. | PARTIAL |
+| Transactional · contact NovaVerse Esports | tournament production inquiries, gaming partnership contact | `/contact` | Owns form and official contact information. Commercial service targeting stays on `/services`. | COMPLETE in source |
+
+Treat “NovaVerse Gaming” as a possible search variant to monitor. Use the actual brand name in public metadata. Track leading impressions, clicks and assisted inquiries by page and query in Search Console after verification. Revisit the mapping monthly as first-party data accumulates.

@@ -127,6 +127,13 @@ export async function saveBlog(id: string | null, _state: ActionState, formData:
     return { ok: false, message: "Please fix the highlighted fields.", errors: parsed.error.flatten().fieldErrors };
   }
 
+  let publishedAt = parsed.data.isPublished ? new Date().toISOString() : null;
+  if (id) {
+    const { data: previous, error } = await supabase.from("blogs").select("published_at").eq("id", id).single();
+    if (error) return { ok: false, message: error.message };
+    publishedAt = previous.published_at ?? publishedAt;
+  }
+
   const data = {
     title: parsed.data.title,
     slug: parsed.data.slug,
@@ -137,7 +144,7 @@ export async function saveBlog(id: string | null, _state: ActionState, formData:
     author: parsed.data.author,
     is_featured: parsed.data.isFeatured,
     is_published: parsed.data.isPublished,
-    published_at: parsed.data.isPublished ? new Date().toISOString() : null,
+    published_at: publishedAt,
   };
 
   if (id) {
@@ -156,7 +163,8 @@ export async function saveBlog(id: string | null, _state: ActionState, formData:
 export async function deleteBlog(id: string) {
   await requireAdmin();
   const supabase = createSupabaseAdminClient();
-  await supabase.from("blogs").delete().eq("id", id);
+  const { error } = await supabase.from("blogs").delete().eq("id", id);
+  if (error) throw new Error("The blog post could not be deleted.");
   revalidatePath("/");
   revalidatePath("/blogs");
   redirect("/admin/blogs");
